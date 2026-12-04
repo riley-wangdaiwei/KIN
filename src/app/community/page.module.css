@@ -27,18 +27,26 @@
 .rail {
   display: flex;
   flex-direction: column;
+  /* The two rows are short viewports, centered in the rail with a gap
+     between them (Riles 2026-12-03: the two columns ran together with
+     almost no gap) — not two halves filling the rail. */
+  justify-content: center;
+  gap: clamp(2rem, 6vh, 4rem);
   min-height: 0;
 }
 
 /* One row per kettle: the kettle on the left, its column of names
    beside it. The row is the column's viewport (the names roll inside
-   it), so it needs a definite height — flex: 1 splits the rail evenly.
-   The kettle + column group is centered in the row (the column caps
-   its own width), so the left stack sits centered in the left half. */
+   it), so it needs a definite height — a fixed one, about seven names
+   tall (Riles 2026-12-03: the columns ran together, make them shorter
+   top-to-bottom), not flex: 1 splitting the rail evenly. The kettle +
+   column group is centered in the row (the column caps its own width),
+   so the left stack sits centered in the left half. */
 .row {
   position: relative;
   display: flex;
-  flex: 1;
+  flex: 0 0 auto;
+  height: clamp(13rem, 34vh, 17rem);
   align-items: center;
   justify-content: center;
   gap: clamp(1rem, 2vw, 2rem);
