@@ -1,5 +1,6 @@
 import EditorialPage from "@/components/site/EditorialPage";
 import ArtistContactForm from "@/app/artists/artist-contact-form";
+import BookingTrigger from "@/components/site/BookingTrigger";
 import styles from "@/components/site/site.module.css";
 
 const artistSections = [
@@ -48,6 +49,16 @@ export default function PartnerWithKinPage() {
         <h2 className={styles.sectionHeading}>Let&rsquo;s work together.</h2>
         <div className={styles.sectionBody}>
           <ArtistContactForm />
+          <p>
+            Rather talk first?{" "}
+            <BookingTrigger
+              className={`${styles.inlineBooking} kin-glass-hover`}
+            >
+              Book a free call
+            </BookingTrigger>
+            : share your projects and we&rsquo;ll find the way to work
+            together that helps you most.
+          </p>
           <p className={styles.notice}>
             If you join, your portfolio can be featured on re.KIN.
           </p>

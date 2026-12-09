@@ -325,6 +325,25 @@
   font-weight: 300;
 }
 
+.inlineBooking {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--kin-white);
+  cursor: pointer;
+  font-family: var(--kin-reading-serif);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.inlineBooking:focus-visible {
+  outline: 1px solid var(--kin-white);
+  outline-offset: 0.35rem;
+}
+
 .siteFooter {
   width: 100%;
   padding: 3rem var(--kin-page-gutter) 2.5rem;
