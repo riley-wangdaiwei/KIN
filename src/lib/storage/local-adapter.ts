@@ -11,6 +11,7 @@ const keys = {
   homepageSeen: "kin:homepage-seen",
   giftBrief: "kin:gift-brief",
   giftIntents: "kin:gift-intents",
+  giftCode: "kin:gift-code",
 } as const;
 
 function getBrowserStorage(): Storage {
@@ -28,6 +29,10 @@ function read<T>(key: string): T | null {
 
 function write<T>(key: string, value: T): void {
   getBrowserStorage().setItem(key, JSON.stringify(value));
+}
+
+function remove(key: string): void {
+  getBrowserStorage().removeItem(key);
 }
 
 export const localAdapter: StorageAdapter = {
@@ -48,4 +53,7 @@ export const localAdapter: StorageAdapter = {
       write(keys.giftIntents, [...existing, intent]);
     }
   },
+  getGiftCode: () => read<string>(keys.giftCode),
+  saveGiftCode: (code) => write(keys.giftCode, code),
+  clearGiftCode: () => remove(keys.giftCode),
 };

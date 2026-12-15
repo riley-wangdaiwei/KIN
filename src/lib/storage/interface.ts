@@ -16,4 +16,7 @@ export interface StorageAdapter {
   saveGiftBrief(brief: GiftBrief): void;
   getGiftIntents(): GiftIntent[];
   saveGiftIntent(intent: GiftIntent): void;
+  getGiftCode(): string | null;
+  saveGiftCode(code: string): void;
+  clearGiftCode(): void;
 }

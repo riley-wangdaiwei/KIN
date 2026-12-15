@@ -1,0 +1,169 @@
+/* Gift waiting page: solid brand purple, white Comfortaa, mostly empty
+   space. Nothing external loads here. */
+
+.page {
+  min-height: 100svh;
+  background: #6a4fc6;
+  color: var(--kin-white);
+  font-family: var(--kin-ui-sans);
+}
+
+.column {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 6vh, 3.5rem) 1.5rem 2rem;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+.logoLink {
+  display: inline-block;
+}
+
+.logo {
+  width: clamp(7rem, 22vw, 9rem);
+  height: auto;
+}
+
+.middle {
+  flex: 1;
+  width: 100%;
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 3rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.label {
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.input {
+  width: min(18rem, 100%);
+  padding: 0.6rem 0.25rem;
+  border: none;
+  border-bottom: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 0;
+  background: transparent;
+  color: var(--kin-white);
+  font: inherit;
+  font-size: 1.5rem;
+  letter-spacing: 0.35em;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 35%);
+}
+
+.input:focus {
+  border-bottom-color: var(--kin-white);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--kin-white);
+}
+
+.submit {
+  padding: 0.35rem 0.1rem;
+  border: none;
+  border-bottom: 1px solid var(--kin-white);
+  background: transparent;
+  color: var(--kin-white);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.names {
+  margin: 0;
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  letter-spacing: 0.02em;
+}
+
+.linesArea {
+  min-height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.line {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.5;
+  transition: opacity 800ms ease;
+}
+
+.linesStatic {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.linesStatic p {
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.5;
+}
+
+.countdown {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 85%);
+}
+
+.openButton {
+  padding: 0.4rem 0.15rem;
+  border-bottom: 1px solid var(--kin-white);
+  color: var(--kin-white);
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  text-decoration: none;
+}
+
+.differentCode {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgb(255 255 255 / 65%);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.footer {
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 75%);
+}
