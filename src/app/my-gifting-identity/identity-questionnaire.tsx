@@ -24,8 +24,21 @@ export default function IdentityQuestionnaire() {
   const [sendError, setSendError] = useState("");
   const [resultEmailed, setResultEmailed] = useState<boolean | null>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Where the visitor came from, captured once on arrival so the team email
+  // can say how a quiz submission found us (UTM tags + referrer).
+  const sourceRef = useRef<Record<string, string> | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const source: Record<string, string> = {};
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = params.get(key)?.trim();
+      if (value) source[key] = value;
+    }
+    if (document.referrer) source.referrer = document.referrer;
+    source.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    source.language = navigator.language;
+    sourceRef.current = source;
     return () => {
       if (advanceTimer.current) clearTimeout(advanceTimer.current);
     };
@@ -95,6 +108,7 @@ export default function IdentityQuestionnaire() {
           answers: { ...answers, email: email.trim() },
           result: resultTexts[computed.result],
           energy: computed.energy,
+          source: sourceRef.current ?? undefined,
         }),
       });
       const data = (await response.json().catch(() => null)) as {

@@ -145,6 +145,31 @@ export async function POST(request: Request) {
       : null;
   const userEmail = (answers.email as string).trim();
 
+  // How the visitor found the quiz (UTM tags, referrer, timezone, language),
+  // captured by the quiz page on arrival. Team email only.
+  const sourceLabels: Record<string, string> = {
+    utm_source: "UTM source",
+    utm_medium: "UTM medium",
+    utm_campaign: "UTM campaign",
+    utm_content: "UTM content",
+    utm_term: "UTM term",
+    referrer: "Referrer",
+    timezone: "Timezone",
+    language: "Language",
+  };
+  const sourceLines: string[] = [];
+  if (isRecord(body.source)) {
+    for (const [key, label] of Object.entries(sourceLabels)) {
+      const value = body.source[key];
+      if (typeof value === "string" && value.trim().length > 0) {
+        sourceLines.push(`${label}: ${value.trim().slice(0, 300)}`);
+      }
+    }
+  }
+  if (sourceLines.length === 0) {
+    sourceLines.push("Direct / unknown (no referrer or UTM tags)");
+  }
+
   // The artist reads the answers before the meeting.
   const lines = expected.map(
     (key) => `${labels[key]}\n${(answers[key] as string).trim()}`,
@@ -156,7 +181,7 @@ export async function POST(request: Request) {
     subject: "New re.KIN gift quiz result",
     text: `New re.KIN gift quiz result\n\n${lines.join("\n\n")}\n\nResult\n${result}${
       energy ? `\n${energy}` : ""
-    }`,
+    }\n\nSource\n${sourceLines.join("\n")}`,
     html: `<h1>New re.KIN gift quiz result</h1>${expected
       .map(
         (key) =>
@@ -164,7 +189,9 @@ export async function POST(request: Request) {
       )
       .join("")}<p><strong>Result</strong><br />${escapeHtml(result)}${
       energy ? `<br />${escapeHtml(energy)}` : ""
-    }</p>`,
+    }</p><p><strong>Source</strong><br />${sourceLines
+      .map((line) => escapeHtml(line))
+      .join("<br />")}</p>`,
     idempotencyKey: crypto.randomUUID(),
   });
   if (!teamSent.ok) {
