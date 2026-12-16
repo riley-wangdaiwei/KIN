@@ -172,12 +172,14 @@ export default function IdentityQuestionnaire() {
         <p className={styles.cta}>
           If you ever want to go further,{" "}
           <BookingTrigger className={`${styles.ctaButton} kin-glass-hover`}>
-            Book a free curation meeting
+            Book a curation meeting
           </BookingTrigger>{" "}
           with our artist to see how this could develop.
         </p>
         <p className={styles.ctaNote}>
-          Our artist will have read your answers before you meet.
+          Our artist will have read your answers before you meet. Think of
+          the consultation fee as a deposit on your gift. It is credited in
+          full toward your commission when you move forward.
         </p>
         <p className={styles.canvasLink}>
           Not ready yet? Start a <Link href="/canvas">canvas</Link> for them.

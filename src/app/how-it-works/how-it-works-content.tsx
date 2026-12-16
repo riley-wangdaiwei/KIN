@@ -94,7 +94,7 @@ export default function HowItWorksContent() {
           <BookingTrigger
             className={`${styles.navigationCta} kin-glass-hover`}
           >
-            book a free curation meeting
+            book a curation meeting
           </BookingTrigger>
         </nav>
       </header>
@@ -141,7 +141,7 @@ export default function HowItWorksContent() {
         <BookingTrigger
           className={`${styles.navigationCta} kin-glass-hover`}
         >
-          book a free curation meeting
+          book a curation meeting
         </BookingTrigger>
       </div>
 

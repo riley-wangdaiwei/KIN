@@ -261,7 +261,7 @@ export default function PlaygroundChrome({
           ref={bookingOverlayRef}
         >
           <section
-            aria-label="Book a free curation meeting"
+            aria-label="Book a curation meeting"
             aria-modal="true"
             className={`${styles.dialog} ${styles.bookingDialog}`}
             ref={bookingDialogRef}
@@ -278,7 +278,7 @@ export default function PlaygroundChrome({
             <iframe
               className={styles.calFrame}
               src="https://cal.com/team.r3kin/30min?embed=true&theme=dark&layout=month_view"
-              title="Book a free curation meeting with re.KIN"
+              title="Book a curation meeting with re.KIN"
             />
           </section>
           <Link
