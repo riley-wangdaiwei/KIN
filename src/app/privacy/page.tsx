@@ -63,9 +63,12 @@ export default function PrivacyPage() {
           email provider Resend is used to send the request to re.KIN and a
           receipt to the buyer. Supabase provides email authentication and
           private canvas storage. Website hosting and
-          delivery are provided through Vercel. No payment processor,
-          advertising pixels, or analytics service is configured in this
-          preview.
+          delivery are provided through Vercel. Vercel Web Analytics
+          collects aggregate, cookieless visit statistics (pages viewed,
+          referrers, approximate location) so the team can understand how
+          the site is found and used; it does not identify individual
+          visitors. No payment processor or advertising pixels are
+          configured in this preview.
         </p>
         <p>
           Inquiry and order email is retained in re.KIN&apos;s inbox until staff
@@ -92,7 +95,7 @@ export default function PrivacyPage() {
           are listed as launch prerequisites on the{" "}
           <Link href="/impressum">Impressum</Link>.
         </p>
-        <p>Last reviewed: October 18, 2026. Draft; not legal advice.</p>
+        <p>Last reviewed: December 16, 2026. Draft; not legal advice.</p>
       </div>
     </EditorialPage>
   );

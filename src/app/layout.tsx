@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import SiteFooter from "@/components/site/SiteFooter";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({
         <div aria-hidden="true" className="kin-paper-bg" />
         {children}
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );
