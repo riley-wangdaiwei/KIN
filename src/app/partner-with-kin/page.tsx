@@ -37,18 +37,6 @@ export default function PartnerWithKinPage() {
       homepageChrome
     >
       <div className={pageStyles.layout}>
-        <div>
-          {artistSections.map((section) => (
-            <section className={styles.section} key={section.title}>
-              <h2 className={styles.sectionHeading}>{section.title}</h2>
-              <div className={styles.sectionBody}>
-                {section.points.map((point) => (
-                  <p key={point}>{point}</p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
         <section className={pageStyles.formPanel}>
         <h2 className={styles.sectionHeading}>Let&rsquo;s work together.</h2>
         <div className={styles.sectionBody}>
@@ -68,6 +56,18 @@ export default function PartnerWithKinPage() {
           </p>
         </div>
         </section>
+        <div className={pageStyles.textColumn}>
+          {artistSections.map((section) => (
+            <section className={styles.section} key={section.title}>
+              <h2 className={styles.sectionHeading}>{section.title}</h2>
+              <div className={styles.sectionBody}>
+                {section.points.map((point) => (
+                  <p key={point}>{point}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </EditorialPage>
   );

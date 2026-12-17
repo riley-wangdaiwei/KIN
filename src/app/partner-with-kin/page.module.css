@@ -1,14 +1,18 @@
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  grid-template-columns: minmax(20rem, 24rem) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
+  padding-top: clamp(1.3rem, 2.7vw, 2.4rem);
 }
 
 .formPanel {
   position: sticky;
   top: 6rem;
-  padding-top: clamp(1.3rem, 2.7vw, 2.4rem);
+}
+
+.textColumn > section:first-child {
+  padding-top: 0;
 }
 
 @media (max-width: 900px) {
@@ -18,7 +22,5 @@
 
   .formPanel {
     position: static;
-    order: -1;
-    padding-top: 0;
   }
 }
