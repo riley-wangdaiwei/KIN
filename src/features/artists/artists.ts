@@ -10,7 +10,6 @@
 // used to sit in the wheel and moved down here. The gifts data spells
 // the collection "Rhemma Meals" with a double m; the artist herself
 // is Rhema.
-import { artistPartnerNames } from "@/data/hover-lists";
 
 export type ArtistPhotos = {
   large: string;
@@ -89,7 +88,25 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
   { name: "Rafael Portela", country: "Brazil" },
   { name: "Maria Luisa B. Perez", country: "Brazil" },
-  ...artistPartnerNames
-    .filter((name) => name !== "Virginia Woolf")
-    .map((name) => ({ name })),
+  // Placeholder names that used to sit in the wheel, kept in the
+  // community list until real partners replace them.
+  ...[
+    "Rachel Painter",
+    "Janelle Summerfield",
+    "The Listening Room",
+    "Small Hours Florist",
+    "Paper Trail Books",
+    "Needle & Groove Records",
+    "Commonplace Gift Shop",
+    "Studio Ordinary",
+    "The Greenhouse Florist",
+    "Soft Cover Bookshop",
+    "Side B Record Store",
+    "Kindred Objects",
+    "Mina Lee Studio",
+    "Good Neighbor Gifts",
+    "Wild Stem Flowers",
+    "Afterword Books",
+    "Spin Cycle Records",
+  ].map((name) => ({ name })),
 ];
