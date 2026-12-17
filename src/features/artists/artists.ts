@@ -54,8 +54,8 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     region: "Philippines",
     line: "I thrive when I\u2019m making",
     photos: {
-      large: "/kassandra_1.jpg",
-      small: ["/kassandra_2.jpg", "/kassandra_3.jpg"],
+      large: "/kassandra_2.jpg",
+      small: ["/kassandra_1.jpg", "/kassandra_3.jpg"],
     },
   },
   {
