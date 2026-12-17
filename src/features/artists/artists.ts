@@ -67,6 +67,16 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
       small: ["/jason_2.jpg", "/jason_3.jpg"],
     },
   },
+  {
+    id: "grigory-panfilov",
+    name: "Grigory Panfilov",
+    region: "Serbia",
+    line: "Crazy Dad Grisha",
+    photos: {
+      large: "/grigory_1.jpg",
+      small: ["/grigory_2.jpg", "/grigory_3.jpg"],
+    },
+  },
 ];
 
 export const COMMUNITY_ARTISTS: CommunityArtist[] = [
