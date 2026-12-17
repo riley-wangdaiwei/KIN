@@ -50,5 +50,7 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
   { name: "Rafael Portela", country: "Brazil" },
   { name: "Maria Luisa B. Perez", country: "Brazil" },
-  ...artistPartnerNames.map((name) => ({ name })),
+  ...artistPartnerNames
+    .filter((name) => name !== "Virginia Woolf")
+    .map((name) => ({ name })),
 ];

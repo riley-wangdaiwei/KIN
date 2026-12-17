@@ -169,8 +169,9 @@
 
 .communityList li {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  align-items: baseline;
   color: var(--kin-white);
   font-family: var(--kin-ui-sans);
   font-size: 0.95rem;
