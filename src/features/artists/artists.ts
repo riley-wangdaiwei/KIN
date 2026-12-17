@@ -38,10 +38,19 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     line: "你好 i like 辣酸豆角包",
     photos: { large: "/rhema_2.png", small: ["/rhema_1.png", "/rhema_3.png"] },
   },
+  {
+    id: "kassandra-gandionco",
+    name: "Kassandra Gandionco",
+    region: "Philippines",
+    line: "I thrive when I\u2019m making",
+    photos: {
+      large: "/kassandra_1.jpg",
+      small: ["/kassandra_2.jpg", "/kassandra_3.jpg"],
+    },
+  },
 ];
 
 export const COMMUNITY_ARTISTS: CommunityArtist[] = [
-  { name: "Kassandra Gandionco", country: "Philippines" },
   { name: "Claudia Zonta", country: "Italy" },
   { name: "Jason Kruse", country: "United States" },
   { name: "Anna Wickström", country: "Sweden" },
