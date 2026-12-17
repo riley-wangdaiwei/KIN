@@ -3,7 +3,7 @@
   justify-content: space-between;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: flex-start;
-  width: calc(100vw - var(--kin-page-gutter) * 2);
+  width: calc(100vw - var(--kin-page-gutter) * 3);
   padding-top: clamp(1.3rem, 2.7vw, 2.4rem);
 }
 
@@ -15,7 +15,7 @@
 }
 
 .textColumn {
-  flex: 0 1 36rem;
+  flex: 0 1 32rem;
   min-width: 0;
 }
 
