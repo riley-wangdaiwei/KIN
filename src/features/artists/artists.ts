@@ -48,10 +48,19 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
       small: ["/kassandra_2.jpg", "/kassandra_3.jpg"],
     },
   },
+  {
+    id: "claudia-zonta",
+    name: "Claudia Zonta",
+    region: "Italy",
+    line: "@jeanneclart",
+    photos: {
+      large: "/claudia_1.jpg",
+      small: ["/claudia_2.jpg", "/claudia_3.jpg"],
+    },
+  },
 ];
 
 export const COMMUNITY_ARTISTS: CommunityArtist[] = [
-  { name: "Claudia Zonta", country: "Italy" },
   { name: "Jason Kruse", country: "United States" },
   { name: "Anna Wickström", country: "Sweden" },
   { name: "Nick Bross", country: "United States" },
