@@ -58,9 +58,20 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
       small: ["/claudia_2.jpg", "/claudia_3.jpg"],
     },
   },
+  {
+    id: "jason-t-kruse",
+    name: "Jason T Kruse",
+    region: "United States",
+    photos: {
+      large: "/jason_1.jpg",
+      small: ["/jason_2.jpg", "/jason_3.jpg"],
+    },
+  },
 ];
 
 export const COMMUNITY_ARTISTS: CommunityArtist[] = [
+  { name: "Kassandra Gandionco", country: "Philippines" },
+  { name: "Claudia Zonta", country: "Italy" },
   { name: "Jason Kruse", country: "United States" },
   { name: "Anna Wickström", country: "Sweden" },
   { name: "Nick Bross", country: "United States" },
