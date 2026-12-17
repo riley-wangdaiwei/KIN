@@ -35,10 +35,12 @@ export default function ArtistsPage() {
         data-homepage="true"
       >
         <div className={`${siteStyles.content} ${styles.top}`}>
-          <h1 className={styles.tierHeading}>
-            Featured artists
-          </h1>
-          <ArtistShowcase items={FEATURED_ARTISTS} />
+          <section className={styles.featured}>
+            <h1 className={`${styles.tierHeading} ${styles.featuredHeading}`}>
+              Featured artists
+            </h1>
+            <ArtistShowcase items={FEATURED_ARTISTS} />
+          </section>
           <section className={styles.community}>
             <h2 className={styles.tierHeading}>Artist community</h2>
             <ul className={styles.communityList}>

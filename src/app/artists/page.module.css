@@ -2,7 +2,7 @@
    chrome with the same top clearance the hero used to give
    (clamp(7rem, 12vh, 9rem) — see .playgroundPage .textHero). */
 .top {
-  padding-top: clamp(9rem, 16vh, 11rem);
+  padding-top: clamp(5.5rem, 9vh, 7rem);
 }
 
 .contactForm {
@@ -179,4 +179,23 @@
 
 .communityCountry {
   color: var(--kin-light-gray);
+}
+
+.featured {
+  position: relative;
+}
+
+.featuredHeading {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+}
+
+@media (max-width: 56rem) {
+  .featuredHeading {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
 }
