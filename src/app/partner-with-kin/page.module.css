@@ -39,3 +39,15 @@
     width: 100%;
   }
 }
+
+.textColumn {
+  text-align: right;
+}
+
+.textColumn h2 {
+  margin-left: auto;
+}
+
+.textColumn p {
+  margin-left: auto;
+}
