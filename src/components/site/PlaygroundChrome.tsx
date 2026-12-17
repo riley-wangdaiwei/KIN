@@ -227,6 +227,12 @@ export default function PlaygroundChrome({
         >
           Start your gift with a one minute quiz
         </Link>
+        <Link
+          className={`${styles.artistApply} kin-glass-hover`}
+          href="/partner-with-kin"
+        >
+          Artist? Apply
+        </Link>
         <button
           className={styles.login}
           data-canvas-obstacle
