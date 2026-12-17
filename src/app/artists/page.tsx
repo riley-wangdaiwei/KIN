@@ -36,7 +36,7 @@ export default function ArtistsPage() {
       >
         <div className={`${siteStyles.content} ${styles.top}`}>
           <h1 className={styles.tierHeading}>
-            This month&rsquo;s Featured artists
+            Featured artists
           </h1>
           <ArtistShowcase items={FEATURED_ARTISTS} />
           <section className={styles.community}>
