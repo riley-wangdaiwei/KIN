@@ -3,7 +3,10 @@ import Link from "next/link";
 import PlaygroundChrome from "@/components/site/PlaygroundChrome";
 import ArtistShowcase from "@/components/site/ArtistShowcase";
 import SiteArrow from "@/components/site/SiteArrow";
-import { ARTISTS } from "@/features/artists/artists";
+import {
+  COMMUNITY_ARTISTS,
+  FEATURED_ARTISTS,
+} from "@/features/artists/artists";
 import siteStyles from "@/components/site/site.module.css";
 import styles from "./page.module.css";
 
@@ -32,7 +35,25 @@ export default function ArtistsPage() {
         data-homepage="true"
       >
         <div className={`${siteStyles.content} ${styles.top}`}>
-          <ArtistShowcase items={ARTISTS} />
+          <h1 className={styles.tierHeading}>
+            This month&rsquo;s Featured artists
+          </h1>
+          <ArtistShowcase items={FEATURED_ARTISTS} />
+          <section className={styles.community}>
+            <h2 className={styles.tierHeading}>Artist community</h2>
+            <ul className={styles.communityList}>
+              {COMMUNITY_ARTISTS.map((artist) => (
+                <li key={artist.name}>
+                  <span>{artist.name}</span>
+                  {artist.country && (
+                    <span className={styles.communityCountry}>
+                      {artist.country}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
           <section className={styles.more}>
             <p>More artists joining soon.</p>
             <Link className={styles.textLink} href="/partner-with-kin">

@@ -1,16 +1,15 @@
-// Artists and partners shown on /artists. One entry per person — the wheel
-// reads this list, so adding an artist or partner is one entry here.
+// Artists on /artists, in two tiers (Riles 2026-12-17):
 //
-// The list is Rhema Tan plus the homepage's artist/partner hover-list
-// names, imported from src/data/hover-lists.ts (do not retype them here).
-// Those hover-list names include placeholder/demo names (e.g. Virginia
-// Woolf) — she can confirm or correct them. The gifts data spells the
-// collection "Rhemma Meals" with a double m — left alone; the artist
-// herself is Rhema.
+// FEATURED_ARTISTS: this month's featured artists (three or four key
+// collaborators), shown at the top with big photos in the wheel, like
+// Rhema. Adding a featured artist is one entry here with photos.
 //
-// Rhema Tan is the only entry with photos (public/rhema_1/2/3.png).
-// Artists without photos show only their caption on the right side —
-// no photo area, no placeholder.
+// COMMUNITY_ARTISTS: everyone else, a simple list below with name and
+// country. Real applicants from the LinkedIn post and website form
+// (Dec 2026) plus the homepage hover-list placeholder names, which
+// used to sit in the wheel and moved down here. The gifts data spells
+// the collection "Rhemma Meals" with a double m; the artist herself
+// is Rhema.
 import { artistPartnerNames } from "@/data/hover-lists";
 
 export type ArtistPhotos = {
@@ -26,15 +25,12 @@ export type ArtistEntry = {
   photos?: ArtistPhotos;
 };
 
-function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/&/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
+export type CommunityArtist = {
+  name: string;
+  country?: string;
+};
 
-export const ARTISTS: ArtistEntry[] = [
+export const FEATURED_ARTISTS: ArtistEntry[] = [
   {
     id: "rhema-tan",
     name: "Rhema Tan",
@@ -42,5 +38,17 @@ export const ARTISTS: ArtistEntry[] = [
     line: "你好 i like 辣酸豆角包",
     photos: { large: "/rhema_2.png", small: ["/rhema_1.png", "/rhema_3.png"] },
   },
-  ...artistPartnerNames.map((name) => ({ id: slugify(name), name })),
+];
+
+export const COMMUNITY_ARTISTS: CommunityArtist[] = [
+  { name: "Kassandra Gandionco", country: "Philippines" },
+  { name: "Claudia Zonta" },
+  { name: "Jason Kruse" },
+  { name: "Anna Wickström", country: "Sweden" },
+  { name: "Nick Bross" },
+  { name: "Grigory Panfilov", country: "Serbia" },
+  { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
+  { name: "Rafael Portela", country: "Brazil" },
+  { name: "Maria Luisa B. Perez", country: "Brazil" },
+  ...artistPartnerNames.map((name) => ({ name })),
 ];
