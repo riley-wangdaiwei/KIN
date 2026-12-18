@@ -12,7 +12,5 @@ export const artistPartnerNames = [
 ] as const;
 
 export const identityExamples = [
-  "A Painting of a Shared Memory — Rachel Painter",
-  "The Listener — Janelle Summerfield",
   "Orlando (1928) — Virginia Woolf",
 ] as const;
