@@ -167,3 +167,21 @@
   letter-spacing: 0.03em;
   color: rgb(255 255 255 / 75%);
 }
+
+.footer p {
+  margin: 0 0 0.9rem;
+}
+
+.makeGift {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 999px;
+  color: var(--kin-white);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.makeGift:hover {
+  background: rgb(255 255 255 / 12%);
+}

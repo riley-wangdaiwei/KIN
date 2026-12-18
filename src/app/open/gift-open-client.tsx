@@ -345,7 +345,10 @@ export default function GiftOpenClient() {
       </div>
 
       <footer className={styles.footer}>
-        This gift was made with an artist on re.KIN
+        <p>This gift was made with an artist on re.KIN</p>
+        <a className={styles.makeGift} href="/my-gifting-identity">
+          Make a gift for someone →
+        </a>
       </footer>
     </div>
   );
