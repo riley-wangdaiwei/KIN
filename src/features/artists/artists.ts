@@ -85,7 +85,7 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Anna Wickström", country: "Sweden" },
   { name: "Nick Bross", country: "United States" },
   { name: "Helder Barbosa Ribeiro", country: "Brazil" },
-  { name: "Daffa Fatih Mahardika" },
+  { name: "Daffa Fatih Mahardika", country: "Indonesia" },
   { name: "Grigory Panfilov", country: "Serbia" },
   { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
   { name: "Rafael Portela", country: "Brazil" },
