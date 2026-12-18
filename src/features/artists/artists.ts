@@ -91,11 +91,9 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
   { name: "Rafael Portela", country: "Brazil" },
   { name: "Maria Luisa B. Perez", country: "Brazil" },
-  // Placeholder names that used to sit in the wheel, kept in the
-  // community list until real partners replace them.
+  // Invented placeholder names, not real people or studios. Real
+  // partners only appear here after they agree to cooperate.
   ...[
-    "Rachel Painter",
-    "Janelle Summerfield",
     "The Listening Room",
     "Small Hours Florist",
     "Paper Trail Books",
@@ -106,7 +104,7 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
     "Soft Cover Bookshop",
     "Side B Record Store",
     "Kindred Objects",
-    "Mina Lee Studio",
+    "Juniper & Thread Studio",
     "Good Neighbor Gifts",
     "Wild Stem Flowers",
     "Afterword Books",
