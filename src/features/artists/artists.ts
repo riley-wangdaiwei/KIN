@@ -91,23 +91,4 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Axel Valdez Sánchez", country: "Dominican Republic" },
   { name: "Rafael Portela", country: "Brazil" },
   { name: "Maria Luisa B. Perez", country: "Brazil" },
-  // Invented placeholder names, not real people or studios. Real
-  // partners only appear here after they agree to cooperate.
-  ...[
-    "The Listening Room",
-    "Small Hours Florist",
-    "Paper Trail Books",
-    "Needle & Groove Records",
-    "Commonplace Gift Shop",
-    "Studio Ordinary",
-    "The Greenhouse Florist",
-    "Soft Cover Bookshop",
-    "Side B Record Store",
-    "Kindred Objects",
-    "Juniper & Thread Studio",
-    "Good Neighbor Gifts",
-    "Wild Stem Flowers",
-    "Afterword Books",
-    "Spin Cycle Records",
-  ].map((name) => ({ name })),
 ];
