@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./page.module.css";
 
 const roles = [
@@ -23,6 +23,22 @@ const interests = [
 export default function ArtistContactForm() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
+  // Where the visitor came from, captured once on arrival so the team email
+  // can say how an inquiry found us (UTM tags + referrer), like the quiz.
+  const sourceRef = useRef<Record<string, string> | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const source: Record<string, string> = {};
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const value = params.get(key)?.trim();
+      if (value) source[key] = value;
+    }
+    if (document.referrer) source.referrer = document.referrer;
+    source.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    source.language = navigator.language;
+    sourceRef.current = source;
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +53,7 @@ export default function ArtistContactForm() {
       const response = await fetch("/api/artist-inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(inquiry),
+        body: JSON.stringify({ ...inquiry, source: sourceRef.current ?? {} }),
       });
       const result = (await response.json()) as { error?: string };
       if (!response.ok) {

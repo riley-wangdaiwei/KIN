@@ -183,6 +183,31 @@ export async function POST(request: Request) {
     );
   }
 
+  // How the visitor found the form (UTM tags, referrer, timezone, language),
+  // captured by the page on arrival. Team email only.
+  const sourceLabels: Record<string, string> = {
+    utm_source: "UTM source",
+    utm_medium: "UTM medium",
+    utm_campaign: "UTM campaign",
+    utm_content: "UTM content",
+    utm_term: "UTM term",
+    referrer: "Referrer",
+    timezone: "Timezone",
+    language: "Language",
+  };
+  const sourceLines: string[] = [];
+  if (isRecord(body) && isRecord(body.source)) {
+    for (const [key, label] of Object.entries(sourceLabels)) {
+      const value = body.source[key];
+      if (typeof value === "string" && value.trim().length > 0) {
+        sourceLines.push(`${label}: ${value.trim().slice(0, 300)}`);
+      }
+    }
+  }
+  if (sourceLines.length === 0) {
+    sourceLines.push("Direct / unknown (no referrer or UTM tags)");
+  }
+
   const details = [
     `Name: ${inquiry.name || "Not provided"}`,
     `Role: ${inquiry.role}`,
@@ -196,7 +221,7 @@ export async function POST(request: Request) {
       (line) =>
         `<tr><td style="padding:6px 12px 6px 0;vertical-align:top">${escapeHtml(line.split(":")[0])}</td><td style="padding:6px 0;white-space:pre-wrap">${escapeHtml(line.slice(line.indexOf(":") + 1).trim())}</td></tr>`,
     )
-    .join("")}</table>`;
+    .join("")}</table><h2>Source</h2><p>${sourceLines.map((line) => escapeHtml(line)).join("<br>")}</p>`;
   const requestId = crypto.randomUUID();
 
   const internalEmail = await sendEmail({
@@ -205,7 +230,7 @@ export async function POST(request: Request) {
     to: inbox,
     replyTo: inquiry.email,
     subject: `New re.KIN inquiry — ${inquiry.role}`,
-    text: `New re.KIN artist and partner inquiry\n\n${details.join("\n")}`,
+    text: `New re.KIN artist and partner inquiry\n\n${details.join("\n")}\n\nSource\n${sourceLines.join("\n")}`,
     html,
     idempotencyKey: `${requestId}-team`,
   });
