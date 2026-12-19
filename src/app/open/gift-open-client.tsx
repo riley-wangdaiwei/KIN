@@ -51,9 +51,9 @@ function Logo() {
     >
       <Image
         className={styles.logo}
-        src="/r3kin-logo-white-transparent-v2.png"
+        src="/r3kin-logo-white-transparent-v3.png"
         alt="R3kin"
-        width={2845}
+        width={2940}
         height={1336}
         sizes="144px"
         priority
