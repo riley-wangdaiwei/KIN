@@ -62,7 +62,7 @@ export default function GiftsPage() {
           <BookingTrigger
             className={`${homepageStyles.navigationCta} kin-glass-hover`}
           >
-            book a curation meeting
+            book a free curation meeting
           </BookingTrigger>
         </nav>
       </header>
@@ -78,7 +78,7 @@ export default function GiftsPage() {
           <BookingTrigger
             className={`${homepageStyles.navigationCta} kin-glass-hover`}
           >
-            book a curation meeting
+            book a free curation meeting
           </BookingTrigger>
         </nav>
       </div>
