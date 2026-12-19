@@ -177,9 +177,7 @@ export default function IdentityQuestionnaire() {
           with our artist to see how this could develop.
         </p>
         <p className={styles.ctaNote}>
-          Our artist will have read your answers before you meet. The first
-          meeting is free, and we will show you a demo of what your gift
-          could become.
+          Our artist will have read your answers before you meet.
         </p>
         <p className={styles.canvasLink}>
           Not ready yet? Start a <Link href="/canvas">canvas</Link> for them.

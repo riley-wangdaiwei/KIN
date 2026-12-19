@@ -207,10 +207,10 @@ export async function POST(request: Request) {
     from,
     to: userEmail,
     subject: "Your re.KIN gift result",
-    text: `Your re.KIN gift result\n\n${result}${energy ? `\n\n${energy}` : ""}\n\nIf you ever want to go further, book a free curation meeting with our artist: https://www.r3kin.info/my-gifting-identity\n\nThe first meeting is free, and we will show you a demo of what your gift could become.`,
+    text: `Your re.KIN gift result\n\n${result}${energy ? `\n\n${energy}` : ""}\n\nIf you ever want to go further, book a free curation meeting with our artist: https://www.r3kin.info/my-gifting-identity`,
     html: `<h1>Your re.KIN gift result</h1><p>${escapeHtml(result)}</p>${
       energy ? `<p>${escapeHtml(energy)}</p>` : ""
-    }<p>If you ever want to go further, <a href="https://www.r3kin.info/my-gifting-identity">book a free curation meeting</a> with our artist.</p><p>The first meeting is free, and we will show you a demo of what your gift could become.</p>`,
+    }<p>If you ever want to go further, <a href="https://www.r3kin.info/my-gifting-identity">book a free curation meeting</a> with our artist.</p>`,
     idempotencyKey: crypto.randomUUID(),
   });
 
