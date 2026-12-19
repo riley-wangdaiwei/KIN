@@ -34,7 +34,7 @@ const chapters: {
   steps: StoryStep[];
 }[] = [
   {
-    // The re.KIN story, in Riles's own words, verbatim. No headline image:
+    // The R3kin story, in Riles's own words, verbatim. No headline image:
     // the opening paragraph leads in the editorial italic instead.
     title: "our story",
     steps: [
@@ -390,7 +390,7 @@ export default function PlaygroundExperience() {
 
       <nav
         className={`${styles.sideNav} ${activeChapter >= 1 || showEnding ? styles.visible : styles.hidden}`}
-        aria-label="Explore re.KIN"
+        aria-label="Explore R3kin"
       >
         <HoverRingMenu
           href="/artists"

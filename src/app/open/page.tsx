@@ -6,7 +6,7 @@ import styles from "./open.module.css";
 // site chrome, nothing external, so it opens fast anywhere — including
 // inside WeChat in mainland China.
 export const metadata: Metadata = {
-  title: "A gift for you | re.KIN",
+  title: "A gift for you | R3kin",
   robots: { index: false, follow: false },
 };
 

@@ -320,7 +320,7 @@
 }
 
 /* Lifted above the fixed site footer so "Publish your canvas" never sits on
-   the "re.KIN community" link: 4rem clears the footer even when its links
+   the "R3kin community" link: 4rem clears the footer even when its links
    wrap to three rows on narrow screens. */
 .sendFooter {
   position: fixed;

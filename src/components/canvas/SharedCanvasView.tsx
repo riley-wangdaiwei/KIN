@@ -76,7 +76,7 @@ function EntryImage({ entry }: { entry: CanvasEntry }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      alt={entry.kind === "sticker" ? "re.KIN pot sticker" : "Canvas image"}
+      alt={entry.kind === "sticker" ? "R3kin pot sticker" : "Canvas image"}
       className={styles.image}
       src={entry.imageUrl}
       style={entry.imageSize === null ? undefined : { height: `${entry.imageSize}px` }}

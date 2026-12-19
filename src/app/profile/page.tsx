@@ -4,7 +4,7 @@ import ProfileContent from "@/components/profile/ProfileContent";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Profile | re.KIN",
+  title: "Profile | R3kin",
   description:
     "Your gifting identity — your canvases, your styles, and the artists you work with.",
 };

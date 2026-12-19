@@ -4,7 +4,7 @@ import SharedCanvasView from "@/components/canvas/SharedCanvasView";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Shared canvas | re.KIN",
+  title: "Shared canvas | R3kin",
   robots: { index: false, follow: false },
 };
 

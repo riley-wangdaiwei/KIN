@@ -69,7 +69,7 @@ export async function GET(
   const supabase = createClient(url, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-  // A token is either a re.KIN share (canvas_shares) or a published canvas
+  // A token is either a R3kin share (canvas_shares) or a published canvas
   // (canvas_publications). A publication always shares the whole canvas.
   const { data: share, error: shareError } = await supabase
     .from("canvas_shares")

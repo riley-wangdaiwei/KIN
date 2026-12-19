@@ -4,7 +4,7 @@ import QuestionCanvasContent from "./question-canvas-content";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Community canvas | re.KIN",
+  title: "Community canvas | R3kin",
   description: "Everyone's answers to one weekly question, gathered on one canvas.",
 };
 

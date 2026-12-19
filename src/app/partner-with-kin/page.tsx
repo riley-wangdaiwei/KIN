@@ -16,13 +16,13 @@ const artistSections = [
   {
     title: "Corporate gifting",
     points: [
-      "Partner with re.KIN to gift employees and clients art-based gifts.",
+      "Partner with R3kin to gift employees and clients art-based gifts.",
     ],
   },
   {
     title: "Physical gifts, integrated",
     points: [
-      "re.KIN brings the meaning; physical gifts add use. We partner with florists and other shops so a real gift can carry the digital one.",
+      "R3kin brings the meaning; physical gifts add use. We partner with florists and other shops so a real gift can carry the digital one.",
       "How it works: we recommend your shop, the customer orders on your own site, and when our gift page is ready you print a QR code linking to it and include it with the delivery. The recipient scans it and opens the gift. We provide the print template.",
     ],
   },
@@ -31,9 +31,9 @@ const artistSections = [
 export default function PartnerWithKinPage() {
   return (
     <EditorialPage
-      eyebrow="PARTNER WITH re.KIN / EARLY CONVERSATIONS"
+      eyebrow="PARTNER WITH R3kin / EARLY CONVERSATIONS"
       title="Bring another kind of meaning."
-      intro="re.KIN can complement a partner's existing offer with relationship-led curation. Start with a clear hand-off; build more only when it helps both sides."
+      intro="R3kin can complement a partner's existing offer with relationship-led curation. Start with a clear hand-off; build more only when it helps both sides."
       homepageChrome
     >
       <div className={pageStyles.layout}>
@@ -52,7 +52,7 @@ export default function PartnerWithKinPage() {
             together that helps you most.
           </p>
           <p className={styles.notice}>
-            If you join, your portfolio can be featured on re.KIN.
+            If you join, your portfolio can be featured on R3kin.
           </p>
         </div>
         </section>

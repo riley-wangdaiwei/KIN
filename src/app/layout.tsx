@@ -11,7 +11,7 @@ const comfortaa = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "re.KIN",
+  title: "R3kin",
   description: "A place to gather what you love and turn it into thoughtful gifts.",
 };
 

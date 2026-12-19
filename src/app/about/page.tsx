@@ -5,9 +5,9 @@ import SiteArrow from "@/components/site/SiteArrow";
 export default function AboutPage() {
   return (
     <EditorialPage
-      eyebrow="ABOUT / re.KIN"
+      eyebrow="ABOUT / R3kin"
       title="A place for the things you notice."
-      intro="re.KIN helps people gather the small details that make a relationship particular, then turn that curation into a thoughtful gift."
+      intro="R3kin helps people gather the small details that make a relationship particular, then turn that curation into a thoughtful gift."
       homepageChrome
     >
       <section className={styles.section}>
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <p>
             A saved phrase, a familiar route, a ticket kept for no reason:
             these details are often what make a gift feel like it could only
-            belong to one person. re.KIN gives them a place to collect, connect,
+            belong to one person. R3kin gives them a place to collect, connect,
             and become a creative keepsake.
           </p>
           <p>The loop is simple: Collect <SiteArrow /> Curate <SiteArrow /> Create <SiteArrow /> Give.</p>
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <h2 className={styles.sectionHeading}>Where we are</h2>
         <div className={styles.sectionBody}>
           <p>
-            re.KIN is an early product preview. The board, catalog, and order
+            R3kin is an early product preview. The board, catalog, and order
             request flow are being developed; availability, artist terms,
             business contact details, and complete legal terms must be
             finalized before the service accepts paid orders.

@@ -4,7 +4,7 @@ import CommunityContent from "./community-content";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Community | re.KIN",
+  title: "Community | R3kin",
   description:
     "Published canvases from the community, and the questions we're answering together.",
 };

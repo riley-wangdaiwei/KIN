@@ -150,7 +150,7 @@ export default function IdentityQuestionnaire() {
           <p className={styles.resultEyebrow}>your person&rsquo;s gift</p>
           <p className={styles.resultText}>{resultTexts[resultId]}</p>
           {energy && <p className={styles.resultEnergy}>{energy}</p>}
-          <p className={styles.resultMark}>re.KIN</p>
+          <p className={styles.resultMark}>R3kin</p>
         </div>
         {sendState === "error" && sendError && (
           <p className={styles.error} role="alert">

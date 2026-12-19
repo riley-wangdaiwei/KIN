@@ -8,14 +8,14 @@ const links = [
   { href: "/terms", label: "Terms" },
   { href: "/artist-terms", label: "Artist Terms" },
   { href: "/contact", label: "Contact" },
-  { href: "/partner-with-kin", label: "Partner with re.KIN" },
+  { href: "/partner-with-kin", label: "Partner with R3kin" },
 ];
 
 export default function SiteFooter() {
   return (
     <footer className={styles.siteFooter}>
       <div className={styles.footerTop}>
-        <Link className={styles.footerMark} href="/" aria-label="re.KIN home">
+        <Link className={styles.footerMark} href="/" aria-label="R3kin home">
           <Image src="/rekin-logo-transparent.png" alt="" width={2679} height={747} />
         </Link>
         <p>Collect what matters. Curate it with care. Give it meaning.</p>
@@ -26,7 +26,7 @@ export default function SiteFooter() {
         ))}
       </nav>
       <div className={styles.footerBottom}>
-        <span>© {new Date().getFullYear()} re.KIN</span>
+        <span>© {new Date().getFullYear()} R3kin</span>
         <span>AN INDEPENDENT CREATIVE GIFTING PROJECT</span>
       </div>
     </footer>

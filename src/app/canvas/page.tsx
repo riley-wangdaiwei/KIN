@@ -4,7 +4,7 @@ import CanvasWorkspace from "@/components/canvas/CanvasWorkspace";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Canvas | re.KIN",
+  title: "Canvas | R3kin",
   description:
     "Keep the details you notice about the people in your life, ready for the next thoughtful gift.",
 };

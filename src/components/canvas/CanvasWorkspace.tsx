@@ -536,7 +536,7 @@ export default function CanvasWorkspace() {
   }
 
   async function sendCanvasToTeam() {
-    if (!window.confirm("Send your canvas share link to the re.KIN team?")) return;
+    if (!window.confirm("Send your canvas share link to the R3kin team?")) return;
     setSendState("sending");
     setError("");
     try {
@@ -745,7 +745,7 @@ export default function CanvasWorkspace() {
         <footer className={styles.sendFooter}>
           <p>When you finish, share your canvas with us and we will get you matched with an artist.</p>
           <button disabled={busy || sendState === "sending"} onClick={() => void sendCanvasToTeam()} type="button">
-            {sendState === "sent" ? "Sent ✓" : sendState === "sending" ? "Sending…" : "Send to re.KIN"}
+            {sendState === "sent" ? "Sent ✓" : sendState === "sending" ? "Sending…" : "Send to R3kin"}
           </button>
           {publication ? (
             <>
@@ -893,7 +893,7 @@ function CanvasEntryItem({
         entry.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            alt={entry.kind === "sticker" ? `re.KIN ${entry.content || "sticker"} sticker` : "Canvas image"}
+            alt={entry.kind === "sticker" ? `R3kin ${entry.content || "sticker"} sticker` : "Canvas image"}
             className={styles.entryImage}
             draggable={false}
             src={entry.imageUrl}

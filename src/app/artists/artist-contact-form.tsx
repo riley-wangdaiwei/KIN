@@ -125,7 +125,7 @@ export default function ArtistContactForm() {
 
       <label className={styles.textField}>
         What are you working on right now, and what would a good partnership
-        with re.KIN look like for you? <span>(optional)</span>
+        with R3kin look like for you? <span>(optional)</span>
         <textarea maxLength={2000} name="message" rows={3} />
       </label>
 

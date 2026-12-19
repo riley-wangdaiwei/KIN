@@ -11,7 +11,7 @@ const columns: {
   meals: { slug: string; title: string }[];
 }[] = [
   {
-    label: "re.KIN meals",
+    label: "R3kin meals",
     meals: [
       { slug: "conversation-recap", title: "Conversation Recap" },
       { slug: "the-curiosity-cabinet", title: "Curiosity Cabinet" },
@@ -51,11 +51,11 @@ export default function GiftsPage() {
       <PlaygroundChrome overlaysOnly />
       <main className={styles.page} data-homepage>
       <header className={homepageStyles.header}>
-        <Link className={homepageStyles.wordmark} href="/" aria-label="re.KIN home">
-          re.KIN
+        <Link className={homepageStyles.wordmark} href="/" aria-label="R3kin home">
+          R3kin
         </Link>
         <nav className={homepageStyles.navigation} aria-label="Main navigation">
-          <Link href="/how-it-works">What is re.KIN</Link>
+          <Link href="/how-it-works">What is R3kin</Link>
           <Link href="/gifts">Gift packages</Link>
           <Link href="/artists">For artists and partners</Link>
           <Link href="/my-gifting-identity">A gifting identity</Link>
@@ -87,9 +87,9 @@ export default function GiftsPage() {
         <Link
           className={homepageStyles.footerWordmark}
           href="/"
-          aria-label="re.KIN home"
+          aria-label="R3kin home"
         >
-          re.KIN
+          R3kin
         </Link>
         <nav
           className={homepageStyles.footerLinks}
@@ -101,7 +101,7 @@ export default function GiftsPage() {
             { href: "/terms", label: "Terms" },
             { href: "/artist-terms", label: "Artist Terms" },
             { href: "/contact", label: "Contact" },
-            { href: "/partner-with-kin", label: "Partner with re.KIN" },
+            { href: "/partner-with-kin", label: "Partner with R3kin" },
           ].map((item) => (
             <Link href={item.href} key={item.href}>
               {item.label}
@@ -109,7 +109,7 @@ export default function GiftsPage() {
           ))}
         </nav>
         <span className={homepageStyles.footerNote}>
-          © {new Date().getFullYear()} re.KIN
+          © {new Date().getFullYear()} R3kin
         </span>
       </footer>
       </main>

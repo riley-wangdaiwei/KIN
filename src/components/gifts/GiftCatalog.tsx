@@ -24,10 +24,10 @@ export default function GiftCatalog() {
   }, []);
 
   const groups = [
-    { id: "conversation-recap", title: "The first re.KIN original", slugs: ["conversation-recap"] },
+    { id: "conversation-recap", title: "The first R3kin original", slugs: ["conversation-recap"] },
     {
       id: "kin-meals",
-      title: "re.KIN Meals",
+      title: "R3kin Meals",
       slugs: [
         "the-curiosity-cabinet",
         "two-places-one-sky",
@@ -45,8 +45,8 @@ export default function GiftCatalog() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className={styles.wordmark} href="/" aria-label="re.KIN home">
-          re.KIN
+        <Link className={styles.wordmark} href="/" aria-label="R3kin home">
+          R3kin
         </Link>
         <span>GIFTS / THE CATALOG</span>
       </header>
@@ -128,7 +128,7 @@ export default function GiftCatalog() {
                             ? <>Artist concept <SiteArrow /></>
                             : gift.category === "supporting-gift"
                               ? <>Explore fillings <SiteArrow /></>
-                              : <>View the first re.KIN Meal <SiteArrow /></>}
+                              : <>View the first R3kin Meal <SiteArrow /></>}
                       </Link>
                     </div>
                     {index === 0 && gift.category === "hero" && (
@@ -142,7 +142,7 @@ export default function GiftCatalog() {
         ))}
       </div>
       <footer className={styles.footer}>
-        <span>re.KIN / GIFTS</span>
+        <span>R3kin / GIFTS</span>
         <Link href="/">Return to your board <SiteArrow /></Link>
       </footer>
     </main>

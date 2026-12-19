@@ -496,7 +496,7 @@ export interface CommunityQuestion {
 }
 
 // A published canvas is a public share with its own token, separate from the
-// re.KIN share. One publication per user (the canvas is one per account);
+// R3kin share. One publication per user (the canvas is one per account);
 // publishing again keeps the same token and renames it.
 export async function getCanvasPublication(): Promise<CanvasPublication | null> {
   const user = await requireUser();

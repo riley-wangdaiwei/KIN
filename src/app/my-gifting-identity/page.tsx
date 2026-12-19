@@ -4,7 +4,7 @@ import IdentityQuestionnaire from "./identity-questionnaire";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "What kind of gift is your person? | re.KIN",
+  title: "What kind of gift is your person? | R3kin",
   description: "Answer a few quick questions to find out. Takes 2 minutes.",
 };
 

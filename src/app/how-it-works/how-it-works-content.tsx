@@ -6,7 +6,7 @@ import BookingTrigger from "@/components/site/BookingTrigger";
 import styles from "./how-it-works-content.module.css";
 
 const navigation = [
-  { href: "/how-it-works", label: "What is re.KIN" },
+  { href: "/how-it-works", label: "What is R3kin" },
   { href: "/gifts", label: "Gift packages" },
   { href: "/artists", label: "For artists and partners" },
   { href: "/my-gifting-identity", label: "A gifting identity" },
@@ -18,7 +18,7 @@ const footerLinks = [
   { href: "/terms", label: "Terms" },
   { href: "/artist-terms", label: "Artist Terms" },
   { href: "/contact", label: "Contact" },
-  { href: "/partner-with-kin", label: "Partner with re.KIN" },
+  { href: "/partner-with-kin", label: "Partner with R3kin" },
 ];
 
 const steps = [
@@ -82,8 +82,8 @@ export default function HowItWorksContent() {
   return (
     <>
       <header className={styles.header}>
-        <Link className={styles.wordmark} href="/" aria-label="re.KIN home">
-          re.KIN
+        <Link className={styles.wordmark} href="/" aria-label="R3kin home">
+          R3kin
         </Link>
         <nav className={styles.navigation} aria-label="Main navigation">
           {navigation.map((item) => (
@@ -152,8 +152,8 @@ export default function HowItWorksContent() {
 export function HowItWorksFooter() {
   return (
     <footer className={styles.footer}>
-      <Link className={styles.footerWordmark} href="/" aria-label="re.KIN home">
-        re.KIN
+      <Link className={styles.footerWordmark} href="/" aria-label="R3kin home">
+        R3kin
       </Link>
       <nav className={styles.footerLinks} aria-label="Footer navigation">
         {footerLinks.map((item) => (
@@ -162,7 +162,7 @@ export function HowItWorksFooter() {
           </Link>
         ))}
       </nav>
-      <span className={styles.footerNote}>© {new Date().getFullYear()} re.KIN</span>
+      <span className={styles.footerNote}>© {new Date().getFullYear()} R3kin</span>
     </footer>
   );
 }

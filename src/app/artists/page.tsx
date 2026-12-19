@@ -11,8 +11,8 @@ import siteStyles from "@/components/site/site.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Artists and partners | re.KIN",
-  description: "Make thoughtful, artist-made gifts with re.KIN.",
+  title: "Artists and partners | R3kin",
+  description: "Make thoughtful, artist-made gifts with R3kin.",
 };
 
 // Artists as a cover-style wheel: a small jar turning beside a
@@ -59,7 +59,7 @@ export default function ArtistsPage() {
           <section className={styles.more}>
             <p>More artists joining soon.</p>
             <Link className={styles.textLink} href="/partner-with-kin">
-              Are you an artist? Partner with re.KIN <SiteArrow />
+              Are you an artist? Partner with R3kin <SiteArrow />
             </Link>
           </section>
         </div>

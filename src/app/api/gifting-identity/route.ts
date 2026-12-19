@@ -105,7 +105,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const inbox = process.env.KIN_ORDERS_EMAIL?.trim();
   const from =
-    process.env.KIN_FROM_EMAIL?.trim() || "re.KIN <hello@r3kin.info>";
+    process.env.KIN_FROM_EMAIL?.trim() || "R3kin <hello@r3kin.info>";
 
   if (!apiKey || !inbox) {
     return NextResponse.json(
@@ -178,11 +178,11 @@ export async function POST(request: Request) {
     apiKey,
     from,
     to: inbox,
-    subject: "New re.KIN gift quiz result",
-    text: `New re.KIN gift quiz result\n\n${lines.join("\n\n")}\n\nResult\n${result}${
+    subject: "New R3kin gift quiz result",
+    text: `New R3kin gift quiz result\n\n${lines.join("\n\n")}\n\nResult\n${result}${
       energy ? `\n${energy}` : ""
     }\n\nSource\n${sourceLines.join("\n")}`,
-    html: `<h1>New re.KIN gift quiz result</h1>${expected
+    html: `<h1>New R3kin gift quiz result</h1>${expected
       .map(
         (key) =>
           `<p><strong>${escapeHtml(labels[key])}</strong><br />${escapeHtml((answers[key] as string).trim())}</p>`,
@@ -206,9 +206,9 @@ export async function POST(request: Request) {
     apiKey,
     from,
     to: userEmail,
-    subject: "Your re.KIN gift result",
-    text: `Your re.KIN gift result\n\n${result}${energy ? `\n\n${energy}` : ""}\n\nIf you ever want to go further, book a free curation meeting with our artist: https://www.r3kin.info/my-gifting-identity`,
-    html: `<h1>Your re.KIN gift result</h1><p>${escapeHtml(result)}</p>${
+    subject: "Your R3kin gift result",
+    text: `Your R3kin gift result\n\n${result}${energy ? `\n\n${energy}` : ""}\n\nIf you ever want to go further, book a free curation meeting with our artist: https://www.r3kin.info/my-gifting-identity`,
+    html: `<h1>Your R3kin gift result</h1><p>${escapeHtml(result)}</p>${
       energy ? `<p>${escapeHtml(energy)}</p>` : ""
     }<p>If you ever want to go further, <a href="https://www.r3kin.info/my-gifting-identity">book a free curation meeting</a> with our artist.</p>`,
     idempotencyKey: crypto.randomUUID(),

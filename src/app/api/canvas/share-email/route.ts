@@ -101,7 +101,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY;
   const inbox = process.env.KIN_ORDERS_EMAIL?.trim();
   const from =
-    process.env.KIN_FROM_EMAIL?.trim() || "re.KIN <hello@r3kin.info>";
+    process.env.KIN_FROM_EMAIL?.trim() || "R3kin <hello@r3kin.info>";
 
   if (!apiKey || !inbox) {
     return NextResponse.json(
@@ -126,9 +126,9 @@ export async function POST(request: Request) {
     apiKey,
     from,
     to: inbox,
-    subject: "New re.KIN canvas share",
-    text: `New re.KIN canvas share\n\n${shareUrl}`,
-    html: `<h1>New re.KIN canvas share</h1><p><a href="${escapeHtml(shareUrl)}">${escapeHtml(shareUrl)}</a></p>`,
+    subject: "New R3kin canvas share",
+    text: `New R3kin canvas share\n\n${shareUrl}`,
+    html: `<h1>New R3kin canvas share</h1><p><a href="${escapeHtml(shareUrl)}">${escapeHtml(shareUrl)}</a></p>`,
     idempotencyKey: crypto.randomUUID(),
   });
   if (!sent.ok) {

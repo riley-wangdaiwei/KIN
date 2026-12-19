@@ -15,7 +15,7 @@ const footerLinks = [
   { href: "/terms", label: "Terms" },
   { href: "/artist-terms", label: "Artist Terms" },
   { href: "/contact", label: "Contact" },
-  { href: "/partner-with-kin", label: "Partner with re.KIN" },
+  { href: "/partner-with-kin", label: "Partner with R3kin" },
 ];
 
 export default function PlaygroundChrome({
@@ -212,7 +212,7 @@ export default function PlaygroundChrome({
   return (
     <>
       {!overlaysOnly && <header className={styles.header}>
-        <Link className={styles.logo} href="/" aria-label="re.KIN home">
+        <Link className={styles.logo} href="/" aria-label="R3kin home">
           <Image
             src="/rekin-logo-transparent.png"
             alt=""
@@ -248,7 +248,7 @@ export default function PlaygroundChrome({
           </Link>
         ))}
         <Link className={styles.communityLink} href="/community">
-          re.KIN community
+          R3kin community
         </Link>
       </nav>}
 
@@ -278,7 +278,7 @@ export default function PlaygroundChrome({
             <iframe
               className={styles.calFrame}
               src="https://cal.com/team.r3kin/30min?embed=true&theme=dark&layout=month_view"
-              title="Book a free curation meeting with re.KIN"
+              title="Book a free curation meeting with R3kin"
             />
           </section>
           <Link

@@ -159,7 +159,7 @@ export async function POST(request: Request) {
     process.env.KIN_INBOX_EMAIL?.trim() ||
     process.env.KIN_ORDERS_EMAIL?.trim();
   const from =
-    process.env.KIN_FROM_EMAIL?.trim() || "re.KIN <hello@r3kin.info>";
+    process.env.KIN_FROM_EMAIL?.trim() || "R3kin <hello@r3kin.info>";
 
   if (!apiKey || !inbox) {
     return NextResponse.json(
@@ -216,7 +216,7 @@ export async function POST(request: Request) {
     `Email: ${inquiry.email}`,
     `Message: ${inquiry.message || "Not provided"}`,
   ];
-  const html = `<h1>New re.KIN artist and partner inquiry</h1><table>${details
+  const html = `<h1>New R3kin artist and partner inquiry</h1><table>${details
     .map(
       (line) =>
         `<tr><td style="padding:6px 12px 6px 0;vertical-align:top">${escapeHtml(line.split(":")[0])}</td><td style="padding:6px 0;white-space:pre-wrap">${escapeHtml(line.slice(line.indexOf(":") + 1).trim())}</td></tr>`,
@@ -229,8 +229,8 @@ export async function POST(request: Request) {
     from,
     to: inbox,
     replyTo: inquiry.email,
-    subject: `New re.KIN inquiry — ${inquiry.role}`,
-    text: `New re.KIN artist and partner inquiry\n\n${details.join("\n")}\n\nSource\n${sourceLines.join("\n")}`,
+    subject: `New R3kin inquiry — ${inquiry.role}`,
+    text: `New R3kin artist and partner inquiry\n\n${details.join("\n")}\n\nSource\n${sourceLines.join("\n")}`,
     html,
     idempotencyKey: `${requestId}-team`,
   });
@@ -245,7 +245,7 @@ export async function POST(request: Request) {
     apiKey,
     from,
     to: inquiry.email,
-    subject: "We received your re.KIN inquiry",
+    subject: "We received your R3kin inquiry",
     text: "Thanks for getting in touch. We received your message and will be in touch soon.",
     html: "<p>Thanks for getting in touch. We received your message and will be in touch soon.</p>",
     idempotencyKey: `${requestId}-sender`,
@@ -253,7 +253,7 @@ export async function POST(request: Request) {
   if (!confirmation.ok) {
     return NextResponse.json(
       {
-        error: `Your inquiry reached the re.KIN team, but we could not send the confirmation email: ${confirmation.message}`,
+        error: `Your inquiry reached the R3kin team, but we could not send the confirmation email: ${confirmation.message}`,
       },
       { status: 502 },
     );

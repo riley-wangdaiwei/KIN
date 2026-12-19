@@ -47,12 +47,12 @@ function Logo() {
     <a
       className={styles.logoLink}
       href="https://www.r3kin.info"
-      aria-label="re.KIN home"
+      aria-label="R3kin home"
     >
       <Image
         className={styles.logo}
         src="/rekin-logo-transparent.png"
-        alt="re.KIN"
+        alt="R3kin"
         width={2679}
         height={747}
         sizes="144px"
@@ -345,7 +345,7 @@ export default function GiftOpenClient() {
       </div>
 
       <footer className={styles.footer}>
-        <p>This gift was made with an artist on re.KIN</p>
+        <p>This gift was made with an artist on R3kin</p>
         <a className={styles.makeGift} href="/my-gifting-identity">
           Make a gift for someone →
         </a>

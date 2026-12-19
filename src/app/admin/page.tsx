@@ -5,7 +5,7 @@ import styles from "./admin.module.css";
 // Gift code admin: generate codes for printed cards, assign them, schedule
 // unlocks. Password protected (KIN_ADMIN_PASSWORD); standalone page.
 export const metadata: Metadata = {
-  title: "Gift codes | re.KIN admin",
+  title: "Gift codes | R3kin admin",
   robots: { index: false, follow: false },
 };
 

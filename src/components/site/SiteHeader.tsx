@@ -5,7 +5,7 @@ import styles from "./site.module.css";
 export default function SiteHeader() {
   return (
     <header className={styles.header}>
-      <Link className={styles.wordmark} href="/" aria-label="re.KIN home">
+      <Link className={styles.wordmark} href="/" aria-label="R3kin home">
         <Image src="/rekin-logo-transparent.png" alt="" width={2679} height={747} />
       </Link>
       <nav aria-label="Main navigation">
