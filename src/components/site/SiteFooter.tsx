@@ -16,7 +16,7 @@ export default function SiteFooter() {
     <footer className={styles.siteFooter}>
       <div className={styles.footerTop}>
         <Link className={styles.footerMark} href="/" aria-label="R3kin home">
-          <Image src="/rekin-logo-transparent.png" alt="" width={2679} height={747} />
+          <Image src="/r3kin-logo-paper-transparent.png" alt="" width={1332} height={539} />
         </Link>
         <p>Collect what matters. Curate it with care. Give it meaning.</p>
       </div>

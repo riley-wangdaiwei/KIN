@@ -214,7 +214,7 @@ export default function PlaygroundChrome({
       {!overlaysOnly && <header className={styles.header}>
         <Link className={styles.logo} href="/" aria-label="R3kin home">
           <Image
-            src="/rekin-logo-transparent.png"
+            src="/r3kin-logo-paper-transparent.png"
             alt=""
             fill
             priority

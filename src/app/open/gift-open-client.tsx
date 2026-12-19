@@ -51,10 +51,10 @@ function Logo() {
     >
       <Image
         className={styles.logo}
-        src="/rekin-logo-transparent.png"
+        src="/r3kin-logo-paper-transparent.png"
         alt="R3kin"
-        width={2679}
-        height={747}
+        width={1332}
+        height={539}
         sizes="144px"
         priority
       />
