@@ -6,7 +6,7 @@ export default function SiteHeader() {
   return (
     <header className={styles.header}>
       <Link className={styles.wordmark} href="/" aria-label="R3kin home">
-        <Image src="/r3kin-logo-paper-transparent.png" alt="" width={1332} height={539} />
+        <Image src="/r3kin-logo-white-transparent-v2.png" alt="" width={2845} height={1336} />
       </Link>
       <nav aria-label="Main navigation">
         <Link href="/how-it-works">HOW IT WORKS</Link>
