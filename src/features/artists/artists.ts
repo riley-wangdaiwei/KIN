@@ -92,4 +92,5 @@ export const COMMUNITY_ARTISTS: CommunityArtist[] = [
   { name: "Rafael Portela", country: "Brazil" },
   { name: "Maria Luisa B. Perez", country: "Brazil" },
   { name: "Joan Zander Millard" },
+  { name: "Sally Schaedler", country: "United States" },
 ];
