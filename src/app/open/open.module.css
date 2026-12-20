@@ -3,7 +3,7 @@
 
 .page {
   min-height: 100svh;
-  background: #6a4fc6;
+  background: #6a4fc6 url("/purple-paper.png") center / cover no-repeat fixed;
   color: var(--kin-white);
   font-family: var(--kin-ui-sans);
 }
