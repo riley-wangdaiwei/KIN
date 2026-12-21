@@ -45,3 +45,4 @@
 }
 .label select option { color: #26345e; }
 .label textarea::placeholder { color: rgb(255 255 255 / 55%); }
+.label select option { background: #fff; color: #26345e; }
