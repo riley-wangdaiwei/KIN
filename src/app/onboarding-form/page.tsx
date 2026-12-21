@@ -50,8 +50,7 @@ export default function ArtistFormPage() {
       <div className={styles.column}>
         <h1>Artist onboarding form</h1>
         <p className={styles.intro}>
-          To make it easier for you, we put our questions in one place.
-          It takes a few minutes. Every question needs an answer.
+          Thank you for being one of the most important parts of this project. We are building something that brings fair pay for human artists, anthropological methods, and real attention to the people around us.
         </p>
         <form className={styles.form} onSubmit={submit}>
           {fields.map((field) => (
