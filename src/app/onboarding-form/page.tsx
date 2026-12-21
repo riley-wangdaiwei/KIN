@@ -11,8 +11,8 @@ const fields = [
   { key: "availability", label: "Your availability for commissions", type: "select", options: ["1 to 2 per month", "3 to 5 per month", "More than 5 per month", "Only occasionally, ask me first", "Not right now"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
   { key: "pageFixes", label: "Anything to fix on your artist page? Bio, images, links", type: "textarea" },
-  { key: "demoCall", label: "Would you like a demo call with us?", type: "select", options: ["Yes", "No, email is enough"] },
-  { key: "contact", label: "Preferred communication method", type: "select", options: ["Email", "WhatsApp", "Instagram DM"] },
+  { key: "demoCall", label: "Would you like a demo call with us?", type: "select", options: ["Yes, I would love to see the project and how my work could fit", "No, email is enough"] },
+  { key: "contact", label: "Preferred communication method", type: "select", options: ["Email", "WhatsApp", "Instagram DM", "Other"] },
 ] as const;
 
 export default function ArtistFormPage() {
@@ -68,7 +68,16 @@ export default function ArtistFormPage() {
                     <option key={option} value={option}>{option}</option>
                   ))}
                 </select>
-              ) : field.type === "textarea" ? (
+              ) : null}
+              {field.key === "contact" && values.contact === "Other" && (
+                <input
+                  required
+                  placeholder="Tell us which"
+                  value={values.contactOther ?? ""}
+                  onChange={(e) => setValues({ ...values, contactOther: e.target.value })}
+                />
+              )}
+              {field.type === "select" ? null : field.type === "textarea" ? (
                 <textarea
                   required
                   rows={3}

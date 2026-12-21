@@ -10,6 +10,7 @@ const labels: Record<string, string> = {
   availability: "Availability",
   demoCall: "Demo call",
   contact: "Preferred communication",
+  contactOther: "Other communication",
 };
 
 function escapeHtml(value: string): string {
