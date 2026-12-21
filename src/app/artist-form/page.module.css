@@ -1,0 +1,36 @@
+.page {
+  min-height: 100svh;
+  background: #6a4fc6 url("/purple-paper.png") center / cover no-repeat fixed;
+  color: #fff;
+  font-family: var(--kin-ui-sans);
+}
+.column {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 3.5rem) 1.5rem 4rem;
+}
+.column h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 400; }
+.intro { opacity: .85; line-height: 1.6; }
+.form { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+.label { display: flex; flex-direction: column; gap: .5rem; font-size: .95rem; }
+.label input, .label textarea {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: .5rem;
+  color: #fff;
+  font: inherit;
+  padding: .7rem .9rem;
+  outline: none;
+}
+.label input:focus, .label textarea:focus { border-color: #fff; }
+.form button {
+  align-self: flex-start;
+  background: #fff;
+  color: #6a4fc6;
+  border: none;
+  border-radius: 999px;
+  padding: .8rem 1.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+.form button:disabled { opacity: .6; }
