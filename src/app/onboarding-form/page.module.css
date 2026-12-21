@@ -34,3 +34,14 @@
   cursor: pointer;
 }
 .form button:disabled { opacity: .6; }
+.label select {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: .5rem;
+  color: #fff;
+  font: inherit;
+  padding: .7rem .9rem;
+  outline: none;
+}
+.label select option { color: #26345e; }
+.label textarea::placeholder { color: rgb(255 255 255 / 55%); }

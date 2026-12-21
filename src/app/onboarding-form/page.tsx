@@ -6,18 +6,13 @@ import styles from "./page.module.css";
 const fields = [
   { key: "name", label: "Your name", type: "input" },
   { key: "email", label: "Your email", type: "input" },
-  { key: "motto", label: "A one-line motto for your artist page", type: "input" },
   { key: "bio", label: "A short bio for customers (2 to 3 sentences)", type: "textarea" },
-  { key: "format", label: "A gift format you would love to make, in your style (1 to 2 sentences)", type: "textarea" },
-  { key: "pricing", label: "How would you like to price it? Per piece, or a base price plus personalization? A rough range is fine.", type: "textarea" },
-  { key: "capacity", label: "How many commissions could you take per month?", type: "input" },
-  { key: "turnaround", label: "How long does one piece usually take?", type: "input" },
-  { key: "materials", label: "What do you need from the customer? Photos, stories, letters?", type: "textarea" },
-  { key: "revisions", label: "How many rounds of revisions feel fair to you?", type: "input" },
-  { key: "process", label: "Can we show your sketch or process photos? (yes / no / ask me each time)", type: "input" },
+  { key: "format", label: "A gift format you would love to make, in your style (1 to 2 sentences)", type: "textarea", placeholder: "For example: a hand-drawn map of a couple's first year together. Or: their chat history turned into a small comic." },
+  { key: "availability", label: "Your availability for commissions", type: "select", options: ["1 to 2 per month", "3 to 5 per month", "More than 5 per month", "Only occasionally, ask me first", "Not right now"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
   { key: "pageFixes", label: "Anything to fix on your artist page? Bio, images, links", type: "textarea" },
-  { key: "contact", label: "How do you prefer to talk? Demo call, email, or WhatsApp?", type: "input" },
+  { key: "demoCall", label: "Would you like a demo call with us?", type: "select", options: ["Yes", "No, email is enough"] },
+  { key: "contact", label: "Preferred communication method", type: "select", options: ["Email", "WhatsApp", "Instagram DM"] },
 ] as const;
 
 export default function ArtistFormPage() {
@@ -62,10 +57,22 @@ export default function ArtistFormPage() {
           {fields.map((field) => (
             <label key={field.key} className={styles.label}>
               <span>{field.label}</span>
-              {field.type === "textarea" ? (
+              {field.type === "select" ? (
+                <select
+                  required
+                  value={values[field.key] ?? ""}
+                  onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
+                >
+                  <option value="" disabled>Choose one</option>
+                  {field.options.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              ) : field.type === "textarea" ? (
                 <textarea
                   required
                   rows={3}
+                  placeholder={"placeholder" in field ? field.placeholder : undefined}
                   value={values[field.key] ?? ""}
                   onChange={(e) => setValues({ ...values, [field.key]: e.target.value })}
                 />

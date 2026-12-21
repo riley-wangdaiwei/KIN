@@ -3,18 +3,13 @@ import { NextResponse } from "next/server";
 const labels: Record<string, string> = {
   name: "Name",
   email: "Email",
-  motto: "Motto",
   bio: "Short bio",
   format: "Gift format idea",
-  pricing: "Pricing",
-  capacity: "Commissions per month",
-  turnaround: "Turnaround",
-  materials: "Needs from customer",
-  revisions: "Revision rounds",
-  process: "Show sketch/process photos",
   instagram: "Instagram",
   pageFixes: "Artist page fixes",
-  contact: "Preferred contact",
+  availability: "Availability",
+  demoCall: "Demo call",
+  contact: "Preferred communication",
 };
 
 function escapeHtml(value: string): string {
