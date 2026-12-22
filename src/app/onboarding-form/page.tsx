@@ -6,8 +6,8 @@ import styles from "./page.module.css";
 const fields = [
   { key: "name", label: "Your name", type: "input" },
   { key: "email", label: "Your email", type: "input" },
-  { key: "bio", label: "A short bio for customers (2 to 3 sentences)", type: "textarea" },
-  { key: "format", label: "A gift format you would love to make, in your style (1 to 2 sentences)", type: "textarea", placeholder: "For example: a hand-drawn map of a couple's first year together. Or: their chat history turned into a small comic." },
+  { key: "bio", label: "A short bio for customers", type: "textarea" },
+  { key: "format", label: "A gift format you would love to make, in your style", type: "textarea", placeholder: "For example: a hand-drawn map of a couple's first year together. Or: their chat history turned into a small comic." },
   { key: "availability", label: "Your availability for commissions", type: "select", options: ["1 to 2 per month", "3 to 5 per month", "More than 5 per month", "Only occasionally, ask me first", "Not right now"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
   { key: "pageFixes", label: "Anything to fix on your artist page? Bio, images, links", type: "textarea" },
