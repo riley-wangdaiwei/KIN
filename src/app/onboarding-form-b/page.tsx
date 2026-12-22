@@ -9,7 +9,6 @@ const fields = [
   { key: "motto", label: "A one-line motto for your artist page", type: "input" },
   { key: "format", label: "A gift format you would love to make, in your style (1 to 2 sentences)", type: "textarea", placeholder: "For example: a hand-drawn map of a couple's first year together." },
   { key: "availability", label: "Your availability for commissions", type: "select", options: ["1 to 2 per month", "3 to 5 per month", "More than 5 per month", "Only occasionally, ask me first", "Not right now"] },
-  { key: "process", label: "Can we show your sketch or process photos?", type: "select", options: ["Yes", "No", "Ask me each time"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
   { key: "pageFixes", label: "Anything to fix on your artist page? Bio, images, links", type: "textarea" },
   { key: "contact", label: "Preferred communication method", type: "select", options: ["Email", "WhatsApp", "Instagram DM", "Other"] },
