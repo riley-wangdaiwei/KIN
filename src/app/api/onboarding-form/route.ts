@@ -8,6 +8,7 @@ const labels: Record<string, string> = {
   instagram: "Instagram",
   pageFixes: "Artist page fixes",
   availability: "Availability",
+  turnaround: "Turnaround",
   demoCall: "Demo call",
   contact: "Preferred communication",
   contactOther: "Other communication",

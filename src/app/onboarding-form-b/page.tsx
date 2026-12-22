@@ -8,7 +8,8 @@ const fields = [
   { key: "email", label: "Your email", type: "input" },
   { key: "motto", label: "A one-line motto for your artist page", type: "input" },
   { key: "format", label: "A gift format you would love to make, in your style (1 to 2 sentences)", type: "textarea", placeholder: "Example, illustrator: "Our Map". Fixed style and frame. Customer gives 3 places, one line each. You hand-draw one tiny custom detail, like their dog at the cafe where they met." },
-  { key: "availability", label: "Your availability for commissions", type: "select", options: ["1 to 2 per month", "3 to 5 per month", "More than 5 per month", "Only occasionally, ask me first", "Not right now"] },
+  { key: "availability", label: "Each order needs one small hand-made touch, about 15 to 20 minutes. How many can you take?", type: "select", options: ["Up to 5 per month", "5 to 15 per month", "15 to 30 per month", "As many as come in", "Not right now"] },
+  { key: "turnaround", label: "How quickly can you finish one order?", type: "select", options: ["Within 24 hours", "Within 2 to 3 days", "Within a week"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
   { key: "contact", label: "Preferred communication method", type: "select", options: ["Email", "WhatsApp", "Instagram DM", "Other"] },
 ] as const;
