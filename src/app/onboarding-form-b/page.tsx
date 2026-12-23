@@ -50,6 +50,9 @@ export default function ArtistFormPage() {
         <p className={styles.intro}>
           Thank you for being one of the most important parts of this project. We are building something that brings fair pay for human artists, anthropological methods, and real attention to the people around us.
         </p>
+        <p className={styles.intro}>
+          Don't stress about writing long answers. We just want to get a feel of what you're thinking, and we can talk in detail later.
+        </p>
         <form className={styles.form} onSubmit={submit}>
           {fields.map((field) => (
             <label key={field.key} className={styles.label}>
