@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 const fields = [
   { key: "name", label: "Your name", type: "input" },
   { key: "email", label: "Your email", type: "input" },
-  { key: "format", label: "A gift format you would love to make, in your style", type: "textarea", placeholder: "Example, illustrator: 'Our Map'. Fixed style and frame. Customer gives 3 places, one line each. You hand-draw one tiny custom detail, like their dog at the cafe where they met." },
+  { key: "format", label: "A gift format you would love to make, in your style", type: "textarea", placeholder: "Example: a light, clear map or calendar design with illustrations. We design how it works, you add one simple personal touch. Or: sticker and character design for friends, like a little character of your friend doing their favorite thing." },
   { key: "availability", label: "Each order needs one small hand-made touch / modification. How many can you take?", type: "select", options: ["Up to 5 per month", "5 to 15 per month", "15 to 30 per month", "As many as come in", "Not right now"] },
   { key: "turnaround", label: "How quickly can you finish one order?", type: "select", options: ["Within 24 hours", "Within 2 to 3 days", "Within a week"] },
   { key: "instagram", label: "Your Instagram, so we can tag you", type: "input" },
@@ -51,7 +51,7 @@ export default function ArtistFormPage() {
           Thank you for being one of the most important parts of this project. We are building something that brings fair pay for human artists, anthropological methods, and real attention to the people around us.
         </p>
         <p className={styles.intro}>
-          Don't stress about writing long answers. We just want to get a feel of what you're thinking, and we can talk in detail later.
+          Don&apos;t stress about writing long answers. We just want to get a feel of what you&apos;re thinking, and we can talk in detail later.
         </p>
         <form className={styles.form} onSubmit={submit}>
           {fields.map((field) => (
