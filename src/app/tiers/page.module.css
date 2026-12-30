@@ -419,3 +419,35 @@
     padding-right: 0;
   }
 }
+
+.stepBlock {
+  margin-top: 2.2rem;
+}
+
+.nextStep {
+  margin: 1.2rem 0 0;
+  font-family: var(--kin-micro-mono);
+  font-size: var(--kin-caption-size);
+  text-transform: uppercase;
+  color: var(--kin-white);
+}
+
+.preorderButton {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--kin-display-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--kin-white);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transition: color var(--kin-transition);
+}
+
+.preorderButton:hover {
+  color: var(--kin-light-gray);
+}

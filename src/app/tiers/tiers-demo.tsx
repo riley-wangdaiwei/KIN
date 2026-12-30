@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 
 type TierId = "template" | "form" | "commission";
@@ -104,11 +104,27 @@ export default function TiersDemo() {
   const [versions, setVersions] = useState(2);
   const commissionTotal = calls * 20 + versions * 35;
 
+  // Step 3 review + Step 4 pre-order. Commission deposit follows the
+  // A/ R3kin Artist Agreement: 50% on acceptance, 50% on proof approval.
+  const orderTotal = tier === "template" ? templateTotal : tier === "form" ? 30 : commissionTotal;
+  const dueToday = tier === "commission" ? Math.round(orderTotal / 2) : orderTotal;
+  const dueLater = orderTotal - dueToday;
+  const [placed, setPlaced] = useState(false);
+  useEffect(() => {
+    setPlaced(false);
+  }, [selectedId, tier, giftName, color, card, occasion, formNames, formMessage, formStyle, calls, versions]);
+
   return (
     <div className={styles.layout}>
       <div className={styles.mainColumn}>
       <section className={styles.panel}>
-        <p className={styles.demoLabel}>Templates. Starting prices</p>
+        <p className={styles.demoLabel}>Step 1. Pick your template</p>
+        <div className={styles.body}>
+          <p>
+            Pick one template to see its three tiers on the right. Or pick two for a bundle, 2 for $10. Starting
+            prices below.
+          </p>
+        </div>
         <div className={styles.shop}>
           {TEMPLATES.map((t) => {
             const pickIndex = bundle.indexOf(t.id);
@@ -202,6 +218,7 @@ export default function TiersDemo() {
               </button>
             </>
           )}
+          <p className={styles.nextStep}>Next, Step 2 on the right. Choose a tier and make it yours.</p>
         </div>
       </section>
 
@@ -225,12 +242,12 @@ export default function TiersDemo() {
 
       <aside className={styles.sideColumn}>
       <section className={styles.panel}>
-        <p className={styles.demoLabel}>You picked</p>
+        <p className={styles.demoLabel}>Step 2. You picked</p>
         <h2 className={styles.heading}>{selected.name}</h2>
         <p className={styles.price}>from ${selected.price}</p>
         <div className={styles.body}>
           <p>{selected.detail}</p>
-          <p>Every template comes in three tiers. Pick how much of the artist you want in it.</p>
+          <p>Every template comes in three tiers. Pick how much of the artist you want in it, then tweak it or fill the form below.</p>
         </div>
 
         <div className={styles.tierTabs} role="tablist" aria-label="Gift tiers">
@@ -440,6 +457,69 @@ export default function TiersDemo() {
             </div>
           </div>
         )}
+
+        <div className={styles.stepBlock}>
+          <p className={styles.demoLabel}>Step 3. Review your price</p>
+          <div className={styles.body}>
+            {tier === "template" && (
+              <p>
+                {selected.name}. Tier C template for {giftName.trim() || "Mia"}, {color.name.toLowerCase()}
+                {card ? ", with a mailed card" : ""}. We build the finished gift website.
+              </p>
+            )}
+            {tier === "form" && (
+              <p>
+                {selected.name}. Tier B form custom. {occasion} for {formNames.trim() || "Mia and Leo"},{" "}
+                {formStyle.toLowerCase()}. The artist sees your form and makes it.
+              </p>
+            )}
+            {tier === "commission" && (
+              <p>
+                {selected.name}. Tier A full commission. {calls} call{calls > 1 ? "s" : ""} and {versions} version
+                {versions > 1 ? "s" : ""} with the artist.
+              </p>
+            )}
+          </div>
+          <p className={styles.total}>Total ${orderTotal}</p>
+          {tier === "commission" ? (
+            <p className={styles.total}>
+              Deposit due today ${dueToday}. The other ${dueLater} is due when you approve the proof, before we
+              release the final gift.
+            </p>
+          ) : (
+            <p className={styles.total}>Due today ${dueToday}. Paid in full, nothing later.</p>
+          )}
+        </div>
+
+        <div className={styles.stepBlock}>
+          <p className={styles.demoLabel}>Step 4. Pre-order</p>
+          {placed ? (
+            <div className={styles.body}>
+              <p>
+                Pre-order placed. This is a demo, so no payment was taken.
+                {tier === "commission"
+                  ? " Next, we book your first call with the artist. You pay the rest only when you approve the proof."
+                  : tier === "form"
+                    ? " Next, the artist sees your form and starts making your gift."
+                    : " Next, we build your gift website from your tweaks and send you the link."}
+              </p>
+              <button type="button" className={styles.textButton} onClick={() => setPlaced(false)}>
+                Change something
+              </button>
+            </div>
+          ) : (
+            <>
+              <button type="button" className={styles.preorderButton} onClick={() => setPlaced(true)}>
+                {tier === "commission"
+                  ? `Pre-order. Pay $${dueToday} deposit today`
+                  : `Pre-order. Pay $${dueToday} today`}
+              </button>
+              <div className={styles.body}>
+                <p>Demo checkout. No real payment, nothing is charged.</p>
+              </div>
+            </>
+          )}
+        </div>
       </section>
 
       </aside>
