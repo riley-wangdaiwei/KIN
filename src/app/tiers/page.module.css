@@ -114,7 +114,15 @@
 }
 
 .field select option {
-  color: #111;
+  background-color: #ffffff;
+  color: #111111;
+  color-scheme: light;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--kin-light-gray);
+  opacity: 1;
 }
 
 .field textarea {
