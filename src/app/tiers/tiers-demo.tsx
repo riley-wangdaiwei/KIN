@@ -395,8 +395,8 @@ export default function TiersDemo() {
           </button>
           <button type="button" className={cardMode === "store" ? styles.rowPicked : styles.row} onClick={() => setCardMode("store")}>
             <span>
-              I picked one up in a partner store
-              <span className={styles.example}>Card already in hand. Save $5.</span>
+              I got one free in a partner store
+              <span className={styles.example}>With a purchase, or as an Emory, Sciences Po, or Kingston School of Art student. Save $5.</span>
             </span>
             <span>Free</span>
           </button>
@@ -427,7 +427,7 @@ export default function TiersDemo() {
           <p key={f.id} className={styles.line}>{f.name}. {f.from}. ${f.price}</p>
         ))}
         {cardMode === "mail" && <p className={styles.line}>Card by mail. $5</p>}
-        {cardMode === "store" && <p className={styles.line}>Card from a partner store. Save $5.</p>}
+        {cardMode === "store" && <p className={styles.line}>Card free with a purchase at a partner store, or free for Emory, Sciences Po, and Kingston School of Art students. Save $5.</p>}
         {!bundle && tier === "form" && (
           <p className={styles.line}>Form. {occasion}. {style}.</p>
         )}

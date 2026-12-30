@@ -16,13 +16,16 @@ export default function StoresPage() {
     <EditorialPage
       eyebrow="FOR BOOKSTORES AND SHOPS"
       title="Put our cards in your shop."
-      intro="Customers take a card home."
+      intro="Customers get a card free with a purchase."
       homepageChrome
     >
       <section className={styles.panel}>
-        <p className={styles.big}>Card in shop = $5 card already in hand.</p>
+        <p className={styles.big}>Card free with a purchase in your shop.</p>
         <p className={styles.line}>
-          Order online, no extra $5 to mail the card.
+          Free for Emory, Sciences Po, and Kingston School of Art students.
+        </p>
+        <p className={styles.line}>
+          Order online, no extra $5 to mail the card. Or we mail one for $5.
         </p>
         <p className={styles.big}>Save $5.</p>
       </section>
@@ -39,7 +42,7 @@ export default function StoresPage() {
         <h2 className={styles.stepLabel}>How</h2>
         <ol className={styles.steps}>
           <li>1. We send cards</li>
-          <li>2. You display them</li>
+          <li>2. You display them. Free with a purchase</li>
           <li>3. We list your products</li>
         </ol>
       </section>

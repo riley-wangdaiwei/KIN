@@ -46,7 +46,7 @@ const steps = [
     details: [
       "A designed digital publication gathers selected memories as the hero gift",
       "Books, flowers, and treats from partner stores can be fillings",
-      "Pick up a card in a partner store and save $5, or we mail one for $5",
+      "Get a card free with a purchase at a partner store. Free for Emory, Sciences Po, and Kingston School of Art students. Save $5. Or we mail one for $5.",
       "It can include selected memories, photos, and artwork you have permission to share",
       "Your personal message becomes a dedication, and the README explains the private link and keepsake PDF",
       "The artist’s process note explains their choices, and you send your friend the private link",

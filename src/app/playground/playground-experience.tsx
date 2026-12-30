@@ -89,7 +89,7 @@ const chapters: {
             description: "How the artist turned what you shared about the recipient into this gift.",
           },
         ],
-        conclusion: "When it's ready, you send them a private link. Pick up a card in a partner store and save $5, or we mail one for $5.",
+        conclusion: "When it's ready, you send them a private link. Get a card free with a purchase at a partner store. Free for Emory, Sciences Po, and Kingston School of Art students. Save $5. Or we mail one for $5.",
       },
     ],
   },
