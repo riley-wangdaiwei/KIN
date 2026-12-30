@@ -7,12 +7,45 @@ type Step = "pick" | "bundle" | "tiers" | "review" | "done";
 type TierId = "template" | "form" | "commission";
 
 const TEMPLATES = [
-  { id: "world", name: "Interactive world. Jack and Jill", price: 15 },
-  { id: "calendar", name: "Calendar", price: 5 },
-  { id: "album", name: "Photo album", price: 10 },
-  { id: "map", name: "Map", price: 10 },
-  { id: "poetry", name: "Build your own poetry", price: 8 },
+  {
+    id: "world",
+    name: "Interactive world. Jack and Jill",
+    price: 15,
+    example: "Mia and Leo walk their street. Tap the bakery, their first date pops up.",
+  },
+  {
+    id: "calendar",
+    name: "Calendar",
+    price: 5,
+    example: "June opens with your photo. The 14th says: one year.",
+  },
+  {
+    id: "album",
+    name: "Photo album",
+    price: 10,
+    example: "Page one, the beach. Page two, her laugh. Flip.",
+  },
+  {
+    id: "map",
+    name: "Map",
+    price: 10,
+    example: "Pins on Lisbon, Kyoto, home. Each pin holds a photo.",
+  },
+  {
+    id: "poetry",
+    name: "Build your own poetry",
+    price: 8,
+    example: "Pick lines. Stack them. A poem for Sam.",
+  },
 ];
+
+const POEMS = [
+  ["you left your scarf", "on my chair again", "keep it there"],
+  ["the train was late", "you saved me the window", "still my favorite view"],
+  ["small kitchen, loud laugh", "burnt toast, good morning", "again tomorrow"],
+];
+
+const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
 
 const COLORS = ["#6a4fc6", "#c64f6a", "#4f8ac6", "#4fc68a", "#c6a44f"];
 
@@ -28,6 +61,9 @@ export default function TiersDemo() {
   const [style, setStyle] = useState("Warm and funny");
   const [calls, setCalls] = useState(1);
   const [versions, setVersions] = useState(2);
+  const [page, setPage] = useState(0);
+  const [poem, setPoem] = useState(0);
+  const [worldStyle, setWorldStyle] = useState(WORLD_STYLES[0]);
 
   const chosen = TEMPLATES.filter((t) => picked.includes(t.id));
   const first = chosen[0];
@@ -60,7 +96,10 @@ export default function TiersDemo() {
         <div className={styles.list}>
           {TEMPLATES.map((t) => (
             <button key={t.id} type="button" className={styles.row} onClick={() => openTemplate(t.id)}>
-              <span>{t.name}</span>
+              <span>
+                {t.name}
+                <span className={styles.example}>{t.example}</span>
+              </span>
               <span>${t.price}</span>
             </button>
           ))}
@@ -97,7 +136,10 @@ export default function TiersDemo() {
                 className={on ? styles.rowPicked : styles.row}
                 onClick={() => toggleBundlePick(t.id)}
               >
-                <span>{t.name}</span>
+                <span>
+                  {t.name}
+                  <span className={styles.example}>{t.example}</span>
+                </span>
                 <span>{on ? "Picked" : `$${t.price}`}</span>
               </button>
             );
@@ -157,8 +199,80 @@ export default function TiersDemo() {
               </div>
             </div>
             <div className={styles.preview} style={{ backgroundColor: color }}>
-              <p className={styles.previewName}>{name || "Jack and Jill"}</p>
+              {first.id === "world" && (
+                <>
+                  <p className={styles.previewName}>{name || "Mia and Leo"}</p>
+                  <p className={styles.previewLine}>Their street. Tap the bakery. First date pops up.</p>
+                  <p className={styles.previewLine}>Style: {worldStyle}</p>
+                </>
+              )}
+              {first.id === "calendar" && (
+                <>
+                  <p className={styles.previewName}>June</p>
+                  <p className={styles.previewLine}>Your photo on top. For {name || "Sam"}.</p>
+                  <p className={styles.calRow}>
+                    {Array.from({ length: 14 }, (_, i) => (
+                      <span key={i} className={i === 13 ? styles.calDayOn : styles.calDay}>
+                        {i + 1}
+                      </span>
+                    ))}
+                  </p>
+                  <p className={styles.previewLine}>14th: one year.</p>
+                </>
+              )}
+              {first.id === "album" && (
+                <>
+                  <p className={styles.previewName}>
+                    {["The beach", "Her laugh", "Home again"][page]}
+                  </p>
+                  <p className={styles.previewLine}>
+                    Page {page + 1} of 3. For {name || "Sam"}.
+                  </p>
+                </>
+              )}
+              {first.id === "map" && (
+                <>
+                  <p className={styles.previewName}>{name || "Us, so far"}</p>
+                  <p className={styles.previewLine}>● Lisbon&nbsp;&nbsp;● Kyoto&nbsp;&nbsp;● Home</p>
+                  <p className={styles.previewLine}>Tap a pin. A photo opens.</p>
+                </>
+              )}
+              {first.id === "poetry" && (
+                <>
+                  {POEMS[poem].map((line) => (
+                    <p key={line} className={styles.poemLine}>{line}</p>
+                  ))}
+                  <p className={styles.previewLine}>For {name || "Sam"}.</p>
+                </>
+              )}
             </div>
+            {first.id === "world" && (
+              <div className={styles.field}>
+                Artist style
+                <div className={styles.swatches}>
+                  {WORLD_STYLES.map((w) => (
+                    <button
+                      key={w}
+                      type="button"
+                      className={w === worldStyle ? styles.chipActive : styles.chip}
+                      onClick={() => setWorldStyle(w)}
+                    >
+                      {w}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {first.id === "album" && (
+              <button type="button" className={styles.chip} onClick={() => setPage((page + 1) % 3)}>
+                Flip page
+              </button>
+            )}
+            {first.id === "poetry" && (
+              <button type="button" className={styles.chip} onClick={() => setPoem((poem + 1) % POEMS.length)}>
+                Shuffle lines
+              </button>
+            )}
             <label className={styles.check}>
               <input type="checkbox" checked={card} onChange={(e) => setCard(e.target.checked)} />
               Physical card +$5

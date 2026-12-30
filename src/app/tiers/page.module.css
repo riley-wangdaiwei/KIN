@@ -261,3 +261,69 @@
   font-size: 1.15rem;
   color: var(--kin-white);
 }
+
+.example {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--kin-reading-serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--kin-light-gray);
+}
+
+.previewLine {
+  margin: 0.7rem 0 0;
+  font-family: var(--kin-reading-serif);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.poemLine {
+  margin: 0 0 0.35rem;
+  font-family: var(--kin-display-serif);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.calRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+  font-family: var(--kin-micro-mono);
+  font-size: 0.85rem;
+}
+
+.calDay {
+  opacity: 0.65;
+}
+
+.calDayOn {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 50%;
+  padding: 0 0.2rem;
+}
+
+.chip,
+.chipActive {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--kin-accent-serif);
+  font-size: 1.05rem;
+  color: var(--kin-light-gray);
+}
+
+.chip:hover,
+.chipActive {
+  color: var(--kin-white);
+}
+
+.chipActive {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
