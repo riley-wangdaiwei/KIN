@@ -56,7 +56,7 @@ const chapters: {
     steps: [
       {
         body: [
-          "Tell us who the gift is for. We match you with an artist who fits them, and you talk with that artist directly.",
+          "Pick an artist template and make it yours. Or tell us who the gift is for, and we match you with an artist who fits them.",
         ],
       },
       {
@@ -74,11 +74,11 @@ const chapters: {
         rows: [
           {
             label: "Hero gift",
-            description: "One custom piece made with the artist, like a poem, photo album, or small game.",
+            description: "Pick a template made by an artist, like a poem, photo album, or small game. Tweak it, or commission more.",
           },
           {
             label: "Fillings",
-            description: "Optional extras: More digital works by the artist; A license to an existing piece, like a poem or photo; Flowers from partner florists (coming soon).",
+            description: "Optional extras: More digital works by the artist; A license to an existing piece, like a poem or photo; Books, flowers, and treats from partner stores.",
           },
           {
             label: "README guide",
@@ -89,7 +89,7 @@ const chapters: {
             description: "How the artist turned what you shared about the recipient into this gift.",
           },
         ],
-        conclusion: "When it's ready, you send them a private link.",
+        conclusion: "When it's ready, you send them a private link. Pick up a card in a partner store and save $5, or we mail one for $5.",
       },
     ],
   },

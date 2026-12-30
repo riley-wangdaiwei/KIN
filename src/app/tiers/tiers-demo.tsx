@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./page.module.css";
 
-type Step = "pick" | "bundle" | "tiers" | "review" | "done";
+type Step = "pick" | "bundle" | "tiers" | "fillings" | "card" | "review" | "done";
 type TierId = "template" | "form" | "commission";
 
 const TEMPLATES = [
@@ -45,6 +45,12 @@ const POEMS = [
   ["small kitchen, loud laugh", "burnt toast, good morning", "again tomorrow"],
 ];
 
+const FILLINGS = [
+  { id: "book", name: "A book", from: "Partner bookstore", price: 18 },
+  { id: "flowers", name: "Flowers", from: "Partner florist", price: 25 },
+  { id: "treats", name: "Treats", from: "Partner shop", price: 12 },
+];
+
 const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
 
 const COLORS = ["#6a4fc6", "#c64f6a", "#4f8ac6", "#4fc68a", "#c6a44f"];
@@ -56,7 +62,8 @@ export default function TiersDemo() {
   const [tier, setTier] = useState<TierId>("template");
   const [name, setName] = useState("");
   const [color, setColor] = useState(COLORS[0]);
-  const [card, setCard] = useState(false);
+  const [fillings, setFillings] = useState<string[]>([]);
+  const [cardMode, setCardMode] = useState<"none" | "mail" | "store">("none");
   const [occasion, setOccasion] = useState("Birthday");
   const [style, setStyle] = useState("Warm and funny");
   const [calls, setCalls] = useState(1);
@@ -68,13 +75,18 @@ export default function TiersDemo() {
   const chosen = TEMPLATES.filter((t) => picked.includes(t.id));
   const first = chosen[0];
 
-  const total = bundle
+  const fillingsTotal = FILLINGS.filter((f) => fillings.includes(f.id)).reduce(
+    (sum, f) => sum + f.price,
+    0,
+  );
+  const base = bundle
     ? 10
     : tier === "template"
-      ? (first?.price ?? 0) + (card ? 5 : 0)
+      ? (first?.price ?? 0)
       : tier === "form"
         ? 30
         : calls * 20 + versions * 35;
+  const total = base + fillingsTotal + (cardMode === "mail" ? 5 : 0);
   const dueToday = !bundle && tier === "commission" ? total / 2 : total;
 
   function openTemplate(id: string) {
@@ -149,7 +161,7 @@ export default function TiersDemo() {
           {picked.length}/2 picked{picked.length === 2 ? ". Total $10" : ""}
         </p>
         {picked.length === 2 && (
-          <button type="button" className={styles.bigButton} onClick={() => setStep("review")}>
+          <button type="button" className={styles.bigButton} onClick={() => setStep("fillings")}>
             Continue
           </button>
         )}
@@ -273,10 +285,6 @@ export default function TiersDemo() {
                 Shuffle lines
               </button>
             )}
-            <label className={styles.check}>
-              <input type="checkbox" checked={card} onChange={(e) => setCard(e.target.checked)} />
-              Physical card +$5
-            </label>
           </div>
         )}
 
@@ -329,6 +337,75 @@ export default function TiersDemo() {
         )}
 
         <p className={styles.total}>Total ${total}</p>
+        <button type="button" className={styles.bigButton} onClick={() => setStep("fillings")}>
+          Continue
+        </button>
+      </section>
+    );
+  }
+
+  if (step === "fillings") {
+    return (
+      <section className={styles.panel}>
+        <button type="button" className={styles.back} onClick={() => setStep("card")}>
+          Back
+        </button>
+        <p className={styles.stepLabel}>Step 3. Add fillings</p>
+        <p className={styles.line}>From our partner stores. Optional.</p>
+        <div className={styles.list}>
+          {FILLINGS.map((f) => {
+            const on = fillings.includes(f.id);
+            return (
+              <button
+                key={f.id}
+                type="button"
+                className={on ? styles.rowPicked : styles.row}
+                onClick={() =>
+                  setFillings((prev) => (on ? prev.filter((x) => x !== f.id) : [...prev, f.id]))
+                }
+              >
+                <span>
+                  {f.name}
+                  <span className={styles.example}>{f.from}</span>
+                </span>
+                <span>{on ? "Added" : `$${f.price}`}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className={styles.total}>Total ${total}</p>
+        <button type="button" className={styles.bigButton} onClick={() => setStep("card")}>
+          Continue
+        </button>
+      </section>
+    );
+  }
+
+  if (step === "card") {
+    return (
+      <section className={styles.panel}>
+        <button type="button" className={styles.back} onClick={() => setStep("fillings")}>
+          Back
+        </button>
+        <p className={styles.stepLabel}>Step 4. Card</p>
+        <div className={styles.list}>
+          <button type="button" className={cardMode === "mail" ? styles.rowPicked : styles.row} onClick={() => setCardMode("mail")}>
+            <span>Mail me a card</span>
+            <span>+$5</span>
+          </button>
+          <button type="button" className={cardMode === "store" ? styles.rowPicked : styles.row} onClick={() => setCardMode("store")}>
+            <span>
+              I picked one up in a partner store
+              <span className={styles.example}>Card already in hand. Save $5.</span>
+            </span>
+            <span>Free</span>
+          </button>
+          <button type="button" className={cardMode === "none" ? styles.rowPicked : styles.row} onClick={() => setCardMode("none")}>
+            <span>No card. Link only</span>
+            <span>Free</span>
+          </button>
+        </div>
+        <p className={styles.total}>Total ${total}</p>
         <button type="button" className={styles.bigButton} onClick={() => setStep("review")}>
           Continue
         </button>
@@ -342,11 +419,15 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep(bundle ? "bundle" : "tiers")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Step 3. Pre-order</p>
+        <p className={styles.stepLabel}>Step 5. Checkout</p>
         {chosen.map((t) => (
           <p key={t.id} className={styles.line}>{t.name}</p>
         ))}
-        {!bundle && tier === "template" && card && <p className={styles.line}>Physical card</p>}
+        {FILLINGS.filter((f) => fillings.includes(f.id)).map((f) => (
+          <p key={f.id} className={styles.line}>{f.name}. {f.from}. ${f.price}</p>
+        ))}
+        {cardMode === "mail" && <p className={styles.line}>Card by mail. $5</p>}
+        {cardMode === "store" && <p className={styles.line}>Card from a partner store. Save $5.</p>}
         {!bundle && tier === "form" && (
           <p className={styles.line}>Form. {occasion}. {style}.</p>
         )}
@@ -370,6 +451,8 @@ export default function TiersDemo() {
         className={styles.bigButton}
         onClick={() => {
           setPicked([]);
+          setFillings([]);
+          setCardMode("none");
           setBundle(false);
           setStep("pick");
         }}

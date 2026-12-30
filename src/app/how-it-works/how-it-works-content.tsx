@@ -26,7 +26,7 @@ const steps = [
     number: "01",
     title: "Connect with an artist",
     details: [
-      "You tell us who the gift is for",
+      "Pick an artist template, or tell us who the gift is for",
       "We connect you with an artist who fits them",
       "You talk to the artist directly",
     ],
@@ -45,7 +45,8 @@ const steps = [
     title: "A digital package",
     details: [
       "A designed digital publication gathers selected memories as the hero gift",
-      "Optional digital art or a poem and three shareable keepsake cards can be fillings",
+      "Books, flowers, and treats from partner stores can be fillings",
+      "Pick up a card in a partner store and save $5, or we mail one for $5",
       "It can include selected memories, photos, and artwork you have permission to share",
       "Your personal message becomes a dedication, and the README explains the private link and keepsake PDF",
       "The artist’s process note explains their choices, and you send your friend the private link",
