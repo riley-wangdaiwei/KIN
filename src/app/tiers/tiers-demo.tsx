@@ -5,6 +5,57 @@ import styles from "./page.module.css";
 
 type TierId = "template" | "form" | "commission";
 
+type Template = {
+  id: string;
+  name: string;
+  price: number;
+  blurb: string;
+  detail: string;
+};
+
+const TEMPLATES: Template[] = [
+  {
+    id: "world",
+    name: "Interactive world. Jack and Jill",
+    price: 15,
+    blurb: "A little world to walk through. Jack and Jill, told your way.",
+    detail:
+      "One scenario. Many artists. Each artist cooks their own Jack and Jill in their own style and adds it to the shelf, like a release. You pick the style you love, buy the template, then tweak the names, colors and details. We build it into a full gift website.",
+  },
+  {
+    id: "calendar",
+    name: "Calendar",
+    price: 5,
+    blurb: "A year of small dates that matter. Illustrated, month by month.",
+    detail:
+      "Pick the dates. Birthdays, first meetings, inside jokes. The artist template holds the art. You tweak the names and dates. We make the finished calendar gift.",
+  },
+  {
+    id: "album",
+    name: "Photo album",
+    price: 10,
+    blurb: "Your photos, laid out like a story instead of a camera roll.",
+    detail:
+      "Drop in your photos and captions. The template gives them a shape and a rhythm. Tweak the title and colors. We turn it into a gift website they can keep opening.",
+  },
+  {
+    id: "map",
+    name: "Map",
+    price: 10,
+    blurb: "The places your story happened. Drawn, not pinned.",
+    detail:
+      "Mark the spots. Where you met, where you got lost, where you want to go next. Tweak the labels and route. We build the map into a finished gift.",
+  },
+  {
+    id: "poetry",
+    name: "Build your own poetry",
+    price: 8,
+    blurb: "Poem pieces you assemble yourself. Like a game with words.",
+    detail:
+      "The artist cooks the pieces. Lines, images, little fragments. You move them around and build the poem. We set it into a finished gift page, ready to give.",
+  },
+];
+
 const SWATCHES = [
   { name: "Purple", value: "#6a4fc6" },
   { name: "Pink", value: "#e58bb1" },
@@ -14,14 +65,27 @@ const SWATCHES = [
 ];
 
 export default function TiersDemo() {
+  const [selectedId, setSelectedId] = useState(TEMPLATES[0].id);
+  const [bundle, setBundle] = useState<string[]>([]);
   const [tier, setTier] = useState<TierId>("template");
+
+  const selected = TEMPLATES.find((t) => t.id === selectedId) ?? TEMPLATES[0];
+
+  const bundleItems = TEMPLATES.filter((t) => bundle.includes(t.id));
+  const bundleListTotal = bundleItems.reduce((sum, t) => sum + t.price, 0);
+  const pairs = Math.floor(bundleItems.length / 2);
+  const leftover = bundleItems.length % 2 === 1 ? bundleItems[bundleItems.length - 1].price : 0;
+  const bundleTotal = pairs * 10 + leftover;
+
+  function toggleBundle(id: string) {
+    setBundle((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }
 
   // Tier C tweak demo
   const [giftName, setGiftName] = useState("Mia");
   const [color, setColor] = useState(SWATCHES[0]);
   const [card, setCard] = useState(false);
-  const templatePrice = 10;
-  const templateTotal = templatePrice + (card ? 5 : 0);
+  const templateTotal = selected.price + (card ? 5 : 0);
 
   // Tier B form demo, flat $30
   const [occasion, setOccasion] = useState("Birthday");
@@ -36,209 +100,278 @@ export default function TiersDemo() {
 
   return (
     <div>
-      <div className={styles.tierTabs} role="tablist" aria-label="Gift tiers">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tier === "template"}
-          className={tier === "template" ? styles.tabActive : styles.tab}
-          onClick={() => setTier("template")}
-        >
-          Tier C. Template
-          <span>$5 to $15</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tier === "form"}
-          className={tier === "form" ? styles.tabActive : styles.tab}
-          onClick={() => setTier("form")}
-        >
-          Tier B. Form custom
-          <span>$30</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tier === "commission"}
-          className={tier === "commission" ? styles.tabActive : styles.tab}
-          onClick={() => setTier("commission")}
-        >
-          Tier A. Full commission
-          <span>from $90</span>
-        </button>
-      </div>
-
-      {tier === "template" && (
-        <section className={styles.panel}>
-          <h2 className={styles.heading}>Tier C. Template</h2>
-          <p className={styles.price}>$5 to $15 each</p>
-          <div className={styles.body}>
-            <p>
-              The artist cooks the template once. You tweak it like building a burger, layer by
-              layer. Names. Colors. Small details. A short questionnaire walks you through it,
-              like a game.
-            </p>
-            <p>We build your tweaks into a full gift website. The artist does not redo work for each order.</p>
-            <p>Templates also come as a deck. Pick a bundle and save. No subscription needed to use them all.</p>
-          </div>
-
-          <div className={styles.demo}>
-            <p className={styles.demoLabel}>Try the tweak</p>
-            <label className={styles.field}>
-              Name on the gift
-              <input
-                value={giftName}
-                maxLength={20}
-                onChange={(e) => setGiftName(e.target.value)}
-                placeholder="Mia"
-              />
-            </label>
-            <div className={styles.field}>
-              <span>Main color</span>
-              <div className={styles.swatches}>
-                {SWATCHES.map((s) => (
-                  <button
-                    key={s.value}
-                    type="button"
-                    aria-label={s.name}
-                    aria-pressed={color.value === s.value}
-                    className={color.value === s.value ? styles.swatchActive : styles.swatch}
-                    style={{ backgroundColor: s.value }}
-                    onClick={() => setColor(s)}
-                  />
-                ))}
+      <section className={styles.panel}>
+        <p className={styles.demoLabel}>Templates. Starting prices</p>
+        <div className={styles.shop}>
+          {TEMPLATES.map((t) => (
+            <article key={t.id} className={styles.shopItem}>
+              <button
+                type="button"
+                className={selectedId === t.id ? styles.shopNameActive : styles.shopName}
+                onClick={() => setSelectedId(t.id)}
+              >
+                {t.name}
+              </button>
+              <p className={styles.shopPrice}>from ${t.price}</p>
+              <p className={styles.shopBlurb}>{t.blurb}</p>
+              <div className={styles.shopActions}>
+                <button type="button" className={styles.textButton} onClick={() => setSelectedId(t.id)}>
+                  See the tiers
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={bundle.includes(t.id)}
+                  className={styles.textButton}
+                  onClick={() => toggleBundle(t.id)}
+                >
+                  {bundle.includes(t.id) ? "In your bundle. Remove" : "Add to bundle"}
+                </button>
               </div>
-            </div>
-            <label className={styles.check}>
-              <input type="checkbox" checked={card} onChange={(e) => setCard(e.target.checked)} />
-              Add a physical card, mailed by us. +$5
-            </label>
+            </article>
+          ))}
+        </div>
 
-            <div className={styles.preview} style={{ backgroundColor: color.value }}>
-              <p className={styles.previewSmall}>A gift for</p>
-              <p className={styles.previewName}>{giftName.trim() || "Mia"}</p>
-              <p className={styles.previewSmall}>made with a R3kin artist</p>
-            </div>
-            <p className={styles.total}>
-              This template ${templatePrice}
-              {card ? " + card $5" : ""} = ${templateTotal}
-            </p>
-          </div>
-        </section>
-      )}
-
-      {tier === "form" && (
-        <section className={styles.panel}>
-          <h2 className={styles.heading}>Tier B. Form custom</h2>
-          <p className={styles.price}>$30 flat</p>
+        <div className={styles.bundle}>
+          <h2 className={styles.heading}>Bundles. 2 for $10</h2>
           <div className={styles.body}>
-            <p>
-              You fill in a form. The occasion. The names. What you want to say. The artist sees
-              your form and makes your gift.
-            </p>
-            <p>One price. $30. Fill it in and the artist cooks from it.</p>
+            <p>Pick any two templates. Pay $10 for the pair. No subscription. The templates are yours to tweak.</p>
           </div>
-
-          <div className={styles.demo}>
-            <p className={styles.demoLabel}>Try the form</p>
-            <label className={styles.field}>
-              Occasion
-              <select value={occasion} onChange={(e) => setOccasion(e.target.value)}>
-                <option>Birthday</option>
-                <option>Anniversary</option>
-                <option>Thank you</option>
-                <option>Just because</option>
-              </select>
-            </label>
-            <label className={styles.field}>
-              Names
-              <input
-                value={formNames}
-                maxLength={40}
-                onChange={(e) => setFormNames(e.target.value)}
-                placeholder="Mia and Leo"
-              />
-            </label>
-            <label className={styles.field}>
-              Your message
-              <textarea
-                value={formMessage}
-                maxLength={120}
-                rows={2}
-                onChange={(e) => setFormMessage(e.target.value)}
-                placeholder="Two years, two cities, one cat."
-              />
-            </label>
-            <label className={styles.field}>
-              Style
-              <select value={formStyle} onChange={(e) => setFormStyle(e.target.value)}>
-                <option>Warm and funny</option>
-                <option>Quiet and tender</option>
-                <option>Bold and bright</option>
-              </select>
-            </label>
+          {bundleItems.length === 0 ? (
+            <p className={styles.total}>Your bundle is empty. Add a template above.</p>
+          ) : (
             <p className={styles.total}>
-              {occasion} for {formNames.trim() || "Mia and Leo"}. {formStyle}. Total $30
+              {bundleItems.map((t) => t.name).join(" + ")}. List ${bundleListTotal}. Bundle price ${bundleTotal}
+              {bundleTotal < bundleListTotal ? `. You save $${bundleListTotal - bundleTotal}` : ""}
             </p>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
-      {tier === "commission" && (
-        <section className={styles.panel}>
-          <h2 className={styles.heading}>Tier A. Full commission</h2>
-          <p className={styles.price}>from $90</p>
-          <div className={styles.body}>
-            <p>
-              The full thing. You and the artist design it together from scratch. But the process
-              is priced clearly, step by step, before you commit.
-            </p>
-            <p>
-              One call is $20. One version is $35. You always know what the next step costs. It
-              stays cheaper and simpler than commissioning an artist privately on your own.
-            </p>
-          </div>
+      <section className={styles.panel}>
+        <p className={styles.demoLabel}>You picked</p>
+        <h2 className={styles.heading}>{selected.name}</h2>
+        <p className={styles.price}>from ${selected.price}</p>
+        <div className={styles.body}>
+          <p>{selected.detail}</p>
+          <p>Every template comes in three tiers. Pick how much of the artist you want in it.</p>
+        </div>
 
-          <div className={styles.demo}>
-            <p className={styles.demoLabel}>Build your commission</p>
-            <div className={styles.counter}>
-              <span>Calls with the artist. $20 each</span>
-              <span className={styles.counterControls}>
-                <button type="button" aria-label="Fewer calls" onClick={() => setCalls(Math.max(1, calls - 1))}>
-                  −
-                </button>
-                {calls}
-                <button type="button" aria-label="More calls" onClick={() => setCalls(Math.min(5, calls + 1))}>
-                  +
-                </button>
-              </span>
+        <div className={styles.tierTabs} role="tablist" aria-label="Gift tiers">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tier === "template"}
+            className={tier === "template" ? styles.tabActive : styles.tab}
+            onClick={() => setTier("template")}
+          >
+            Tier C. Template
+            <span>${selected.price}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tier === "form"}
+            className={tier === "form" ? styles.tabActive : styles.tab}
+            onClick={() => setTier("form")}
+          >
+            Tier B. Form custom
+            <span>$30</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tier === "commission"}
+            className={tier === "commission" ? styles.tabActive : styles.tab}
+            onClick={() => setTier("commission")}
+          >
+            Tier A. Full commission
+            <span>from $90</span>
+          </button>
+        </div>
+
+        {tier === "template" && (
+          <div>
+            <h3 className={styles.heading}>Tier C. Template</h3>
+            <p className={styles.price}>${selected.price}</p>
+            <div className={styles.body}>
+              <p>Just cook the kiln. We will make you the gift.</p>
+              <p>
+                The artist cooks the template once. That template goes straight into a finished gift. You tweak it
+                like building a burger, layer by layer. Names. Colors. Small details. A short questionnaire walks
+                you through it, like a game.
+              </p>
+              <p>
+                Then we turn those tweaks straight into a full gift website. Ready to give. The artist does not
+                process each order. Cook it once. It can become a gift again and again.
+              </p>
             </div>
-            <div className={styles.counter}>
-              <span>Versions of the work. $35 each</span>
-              <span className={styles.counterControls}>
-                <button type="button" aria-label="Fewer versions" onClick={() => setVersions(Math.max(1, versions - 1))}>
-                  −
-                </button>
-                {versions}
-                <button type="button" aria-label="More versions" onClick={() => setVersions(Math.min(6, versions + 1))}>
-                  +
-                </button>
-              </span>
+
+            <div className={styles.demo}>
+              <p className={styles.demoLabel}>Try the tweak</p>
+              <label className={styles.field}>
+                Name on the gift
+                <input
+                  value={giftName}
+                  maxLength={20}
+                  onChange={(e) => setGiftName(e.target.value)}
+                  placeholder="Mia"
+                />
+              </label>
+              <div className={styles.field}>
+                <span>Main color</span>
+                <div className={styles.swatches}>
+                  {SWATCHES.map((s) => (
+                    <button
+                      key={s.value}
+                      type="button"
+                      aria-label={s.name}
+                      aria-pressed={color.value === s.value}
+                      className={color.value === s.value ? styles.swatchActive : styles.swatch}
+                      style={{ backgroundColor: s.value }}
+                      onClick={() => setColor(s)}
+                    />
+                  ))}
+                </div>
+              </div>
+              <label className={styles.check}>
+                <input type="checkbox" checked={card} onChange={(e) => setCard(e.target.checked)} />
+                Add a physical card, mailed by us. +$5
+              </label>
+
+              <div className={styles.preview} style={{ backgroundColor: color.value }}>
+                <p className={styles.previewSmall}>{selected.name}</p>
+                <p className={styles.previewName}>{giftName.trim() || "Mia"}</p>
+                <p className={styles.previewSmall}>made with a R3kin artist</p>
+              </div>
+              <p className={styles.total}>
+                This template ${selected.price}
+                {card ? " + card $5" : ""} = ${templateTotal}
+              </p>
             </div>
-            <p className={styles.total}>
-              {calls} call{calls > 1 ? "s" : ""} + {versions} version{versions > 1 ? "s" : ""} = ${commissionTotal}
-            </p>
           </div>
-        </section>
-      )}
+        )}
+
+        {tier === "form" && (
+          <div>
+            <h3 className={styles.heading}>Tier B. Form custom</h3>
+            <p className={styles.price}>$30 flat</p>
+            <div className={styles.body}>
+              <p>
+                You fill in a form. The occasion. The names. What you want to say. The artist sees your form and
+                makes your gift, in the spirit of this template.
+              </p>
+              <p>One price. $30. Fill it in and the artist cooks from it.</p>
+            </div>
+
+            <div className={styles.demo}>
+              <p className={styles.demoLabel}>Try the form</p>
+              <label className={styles.field}>
+                Occasion
+                <select value={occasion} onChange={(e) => setOccasion(e.target.value)}>
+                  <option>Birthday</option>
+                  <option>Anniversary</option>
+                  <option>Thank you</option>
+                  <option>Just because</option>
+                </select>
+              </label>
+              <label className={styles.field}>
+                Names
+                <input
+                  value={formNames}
+                  maxLength={40}
+                  onChange={(e) => setFormNames(e.target.value)}
+                  placeholder="Mia and Leo"
+                />
+              </label>
+              <label className={styles.field}>
+                Your message
+                <textarea
+                  value={formMessage}
+                  maxLength={120}
+                  rows={2}
+                  onChange={(e) => setFormMessage(e.target.value)}
+                  placeholder="Two years, two cities, one cat."
+                />
+              </label>
+              <label className={styles.field}>
+                Style
+                <select value={formStyle} onChange={(e) => setFormStyle(e.target.value)}>
+                  <option>Warm and funny</option>
+                  <option>Quiet and tender</option>
+                  <option>Bold and bright</option>
+                </select>
+              </label>
+              <p className={styles.total}>
+                {occasion} for {formNames.trim() || "Mia and Leo"}. {formStyle}. Total $30
+              </p>
+            </div>
+          </div>
+        )}
+
+        {tier === "commission" && (
+          <div>
+            <h3 className={styles.heading}>Tier A. Full commission</h3>
+            <p className={styles.price}>from $90</p>
+            <div className={styles.body}>
+              <p>
+                The full thing. You and the artist design it together from scratch. But the process is priced
+                clearly, step by step, before you commit.
+              </p>
+              <p>
+                One call is $20. One version is $35. You always know what the next step costs. It stays cheaper and
+                simpler than commissioning an artist privately on your own.
+              </p>
+            </div>
+
+            <div className={styles.demo}>
+              <p className={styles.demoLabel}>Build your commission</p>
+              <div className={styles.counter}>
+                <span>Calls with the artist. $20 each</span>
+                <span className={styles.counterControls}>
+                  <button type="button" aria-label="Fewer calls" onClick={() => setCalls(Math.max(1, calls - 1))}>
+                    −
+                  </button>
+                  {calls}
+                  <button type="button" aria-label="More calls" onClick={() => setCalls(Math.min(5, calls + 1))}>
+                    +
+                  </button>
+                </span>
+              </div>
+              <div className={styles.counter}>
+                <span>Versions of the work. $35 each</span>
+                <span className={styles.counterControls}>
+                  <button
+                    type="button"
+                    aria-label="Fewer versions"
+                    onClick={() => setVersions(Math.max(1, versions - 1))}
+                  >
+                    −
+                  </button>
+                  {versions}
+                  <button
+                    type="button"
+                    aria-label="More versions"
+                    onClick={() => setVersions(Math.min(6, versions + 1))}
+                  >
+                    +
+                  </button>
+                </span>
+              </div>
+              <p className={styles.total}>
+                {calls} call{calls > 1 ? "s" : ""} + {versions} version{versions > 1 ? "s" : ""} = ${commissionTotal}
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
 
       <section className={styles.panel}>
         <h2 className={styles.heading}>For artists</h2>
         <div className={styles.body}>
           <p>
-            Cook a template once and it can sell again and again. Take form orders when you want
-            quick work. Take commissions when you want the deep ones.
+            Just cook the kiln. We will make you the gift. Cook a template once and we turn it straight into finished
+            gifts, again and again. Add your own Jack and Jill to the shelf. Take form orders when you want quick
+            work. Take commissions when you want the deep ones.
           </p>
           <p>We find the customers. We collect the story. We build and deliver the gift page. You make the art.</p>
           <p>

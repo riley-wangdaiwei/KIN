@@ -237,3 +237,82 @@
 .link:hover {
   color: var(--kin-light-gray);
 }
+
+.shop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 2rem 2.5rem;
+}
+
+.shopItem {
+  text-align: left;
+}
+
+.shopName,
+.shopNameActive {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--kin-display-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--kin-light-gray);
+  transition: color var(--kin-transition);
+}
+
+.shopName:hover,
+.shopNameActive {
+  color: var(--kin-white);
+}
+
+.shopNameActive {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.shopPrice {
+  margin: 0.4rem 0 0;
+  font-family: var(--kin-accent-serif);
+  font-size: 1.1rem;
+  color: var(--kin-white);
+}
+
+.shopBlurb {
+  margin: 0.4rem 0 0;
+  max-width: 34ch;
+  color: var(--kin-light-gray);
+  font-family: var(--kin-reading-serif);
+  font-size: var(--kin-copy-size);
+  line-height: 1.25;
+}
+
+.shopActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 0.7rem;
+}
+
+.textButton {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--kin-micro-mono);
+  font-size: var(--kin-caption-size);
+  text-transform: uppercase;
+  color: var(--kin-light-gray);
+  transition: color var(--kin-transition);
+}
+
+.textButton:hover {
+  color: var(--kin-white);
+}
+
+.bundle {
+  margin-top: 2.5rem;
+}
