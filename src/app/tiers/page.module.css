@@ -316,3 +316,106 @@
 .bundle {
   margin-top: 2.5rem;
 }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+  gap: 0 clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.mainColumn {
+  min-width: 0;
+}
+
+.sideColumn {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 0.4rem;
+}
+
+.sideColumn .panel {
+  padding-top: clamp(1.3rem, 2.7vw, 2.4rem);
+}
+
+.shopItemPicked {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 1rem;
+  margin: -1rem;
+}
+
+.pickBadge {
+  margin: 0 0 0.5rem;
+  font-family: var(--kin-micro-mono);
+  font-size: var(--kin-caption-size);
+  text-transform: uppercase;
+  color: var(--kin-white);
+}
+
+.pairSlots {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.8rem;
+}
+
+.slotFilled,
+.slotEmpty {
+  margin: 0;
+  padding: 1rem;
+  text-align: left;
+  font-family: var(--kin-reading-serif);
+  font-size: var(--kin-copy-size);
+  line-height: 1.25;
+}
+
+.slotFilled {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--kin-white);
+  cursor: pointer;
+  transition: background var(--kin-transition);
+}
+
+.slotFilled:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.slotFilled span {
+  display: block;
+}
+
+.slotFilled span:last-child {
+  margin-top: 0.3rem;
+  font-family: var(--kin-micro-mono);
+  font-size: var(--kin-caption-size);
+  text-transform: uppercase;
+  color: var(--kin-light-gray);
+}
+
+.slotEmpty {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--kin-light-gray);
+}
+
+@media (max-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sideColumn {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+}

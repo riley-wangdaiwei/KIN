@@ -71,11 +71,17 @@ export default function TiersDemo() {
 
   const selected = TEMPLATES.find((t) => t.id === selectedId) ?? TEMPLATES[0];
 
-  const bundleItems = TEMPLATES.filter((t) => bundle.includes(t.id));
+  const bundleItems = bundle
+    .map((id) => TEMPLATES.find((t) => t.id === id))
+    .filter((t): t is Template => Boolean(t));
   const bundleListTotal = bundleItems.reduce((sum, t) => sum + t.price, 0);
   const pairs = Math.floor(bundleItems.length / 2);
-  const leftover = bundleItems.length % 2 === 1 ? bundleItems[bundleItems.length - 1].price : 0;
-  const bundleTotal = pairs * 10 + leftover;
+  const waiting = bundleItems.length % 2 === 1 ? bundleItems[bundleItems.length - 1] : null;
+  const bundleTotal = pairs * 10 + (waiting ? waiting.price : 0);
+  const bundleSavings = bundleListTotal - bundleTotal;
+  const bundlePairs = Array.from({ length: Math.ceil(bundleItems.length / 2) }, (_, i) =>
+    bundleItems.slice(i * 2, i * 2 + 2),
+  );
 
   function toggleBundle(id: string) {
     setBundle((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -99,12 +105,17 @@ export default function TiersDemo() {
   const commissionTotal = calls * 20 + versions * 35;
 
   return (
-    <div>
+    <div className={styles.layout}>
+      <div className={styles.mainColumn}>
       <section className={styles.panel}>
         <p className={styles.demoLabel}>Templates. Starting prices</p>
         <div className={styles.shop}>
-          {TEMPLATES.map((t) => (
-            <article key={t.id} className={styles.shopItem}>
+          {TEMPLATES.map((t) => {
+            const pickIndex = bundle.indexOf(t.id);
+            const picked = pickIndex >= 0;
+            return (
+            <article key={t.id} className={picked ? styles.shopItemPicked : styles.shopItem}>
+              {picked && <p className={styles.pickBadge}>Picked {pickIndex + 1}</p>}
               <button
                 type="button"
                 className={selectedId === t.id ? styles.shopNameActive : styles.shopName}
@@ -124,29 +135,95 @@ export default function TiersDemo() {
                   className={styles.textButton}
                   onClick={() => toggleBundle(t.id)}
                 >
-                  {bundle.includes(t.id) ? "In your bundle. Remove" : "Add to bundle"}
+                  {picked ? "Picked. Tap to unpick" : "Pick for bundle"}
                 </button>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <div className={styles.bundle}>
           <h2 className={styles.heading}>Bundles. 2 for $10</h2>
           <div className={styles.body}>
-            <p>Pick any two templates. Pay $10 for the pair. No subscription. The templates are yours to tweak.</p>
+            <p>Pick any two templates. Pay $10 for the pair. Pick two more and the next pair is $10 too. No subscription. The templates are yours to tweak.</p>
           </div>
+
+          <div className={styles.pairSlots} aria-live="polite">
+            {(bundlePairs.length > 0 ? bundlePairs : [[]]).map((pair, pairIndex) => (
+              <div key={pairIndex} className={styles.pair}>
+                <p className={styles.demoLabel}>
+                  Pair {pairIndex + 1}
+                  {pair.length === 2 ? ". 2 for $10 applied" : ""}
+                </p>
+                <div className={styles.slots}>
+                  {[0, 1].map((slot) => {
+                    const item = pair[slot];
+                    return item ? (
+                      <button
+                        key={slot}
+                        type="button"
+                        className={styles.slotFilled}
+                        onClick={() => toggleBundle(item.id)}
+                        aria-label={`Unpick ${item.name}`}
+                      >
+                        <span>{item.name}</span>
+                        <span>from ${item.price}. Tap to unpick</span>
+                      </button>
+                    ) : (
+                      <p key={slot} className={styles.slotEmpty}>
+                        {bundleItems.length === 0 && slot === 0
+                          ? "Pick a template above"
+                          : "Pick one more"}
+                      </p>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+
           {bundleItems.length === 0 ? (
-            <p className={styles.total}>Your bundle is empty. Add a template above.</p>
+            <p className={styles.total}>Nothing picked yet. Pick two templates and the bundle price appears here.</p>
           ) : (
-            <p className={styles.total}>
-              {bundleItems.map((t) => t.name).join(" + ")}. List ${bundleListTotal}. Bundle price ${bundleTotal}
-              {bundleTotal < bundleListTotal ? `. You save $${bundleListTotal - bundleTotal}` : ""}
-            </p>
+            <>
+              <p className={styles.total}>
+                {waiting
+                  ? `${bundleItems.length} picked. One more makes ${pairs > 0 ? "another" : "your"} pair 2 for $10.`
+                  : `${bundleItems.length} picked. ${pairs} pair${pairs > 1 ? "s" : ""} at 2 for $10.`}
+              </p>
+              <p className={styles.total}>
+                List ${bundleListTotal}. Bundle price ${bundleTotal}
+                {bundleSavings > 0 ? `. You save $${bundleSavings}` : ""}
+                {waiting ? `. The waiting one is still at list price until you pick its pair.` : ""}
+              </p>
+              <button type="button" className={styles.textButton} onClick={() => setBundle([])}>
+                Clear picks
+              </button>
+            </>
           )}
         </div>
       </section>
 
+      <section className={styles.panel}>
+        <h2 className={styles.heading}>For artists</h2>
+        <div className={styles.body}>
+          <p>
+            Just cook the kiln. We will make you the gift. Cook a template once and we turn it straight into finished
+            gifts, again and again. Add your own Jack and Jill to the shelf. Take form orders when you want quick
+            work. Take commissions when you want the deep ones.
+          </p>
+          <p>We find the customers. We collect the story. We build and deliver the gift page. You make the art.</p>
+          <p>
+            <a className={styles.link} href="/partner-with-kin">
+              Work with us
+            </a>
+          </p>
+        </div>
+      </section>
+      </div>
+
+      <aside className={styles.sideColumn}>
       <section className={styles.panel}>
         <p className={styles.demoLabel}>You picked</p>
         <h2 className={styles.heading}>{selected.name}</h2>
@@ -365,22 +442,7 @@ export default function TiersDemo() {
         )}
       </section>
 
-      <section className={styles.panel}>
-        <h2 className={styles.heading}>For artists</h2>
-        <div className={styles.body}>
-          <p>
-            Just cook the kiln. We will make you the gift. Cook a template once and we turn it straight into finished
-            gifts, again and again. Add your own Jack and Jill to the shelf. Take form orders when you want quick
-            work. Take commissions when you want the deep ones.
-          </p>
-          <p>We find the customers. We collect the story. We build and deliver the gift page. You make the art.</p>
-          <p>
-            <a className={styles.link} href="/partner-with-kin">
-              Work with us
-            </a>
-          </p>
-        </div>
-      </section>
+      </aside>
     </div>
   );
 }
