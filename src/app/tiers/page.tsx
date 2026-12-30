@@ -10,8 +10,8 @@ export default function TiersPage() {
   return (
     <EditorialPage
       eyebrow="SHOP TEMPLATES"
-      title="Pick a template. We make the gift."
-      intro="Artists cook the templates. You buy one and tweak it. Names, colors, small details. Then we turn it straight into a finished gift website. Just cook the kiln. We will make you the gift. Prices below are starting prices."
+      title="Pick a template."
+      intro="We make the gift."
       homepageChrome
     >
       <TiersDemo />
