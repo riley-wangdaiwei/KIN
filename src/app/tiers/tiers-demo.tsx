@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 
 type Step = "pick" | "bundle" | "tiers" | "fillings" | "card" | "review" | "done";
@@ -71,6 +71,16 @@ export default function TiersDemo() {
   const [page, setPage] = useState(0);
   const [poem, setPoem] = useState(0);
   const [worldStyle, setWorldStyle] = useState(WORLD_STYLES[0]);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
+  const [paid, setPaid] = useState(false);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("paid") === "1") {
+      setPaid(true);
+      setStep("done");
+    }
+  }, []);
 
   const chosen = TEMPLATES.filter((t) => picked.includes(t.id));
   const first = chosen[0];
@@ -93,6 +103,57 @@ export default function TiersDemo() {
     setBundle(false);
     setPicked([id]);
     setStep("tiers");
+  }
+
+  async function checkout() {
+    const deposit = !bundle && tier === "commission";
+    const cents = (dollars: number) => Math.round(dollars * 100 * (deposit ? 0.5 : 1));
+    const suffix = deposit ? " (50% deposit)" : "";
+    const items: { name: string; amount: number; quantity: number }[] = [];
+    if (bundle) {
+      items.push({
+        name: `Bundle. ${chosen.map((t) => t.name).join(" + ")}`,
+        amount: cents(10),
+        quantity: 1,
+      });
+    } else if (first && tier === "template") {
+      items.push({ name: `${first.name}. Tier C template${suffix}`, amount: cents(first.price), quantity: 1 });
+    } else if (first && tier === "form") {
+      items.push({ name: `${first.name}. Tier B form${suffix}`, amount: cents(30), quantity: 1 });
+    } else if (first) {
+      items.push({
+        name: `${first.name}. Tier A commission. ${calls} call, ${versions} versions${suffix}`,
+        amount: cents(calls * 20 + versions * 35),
+        quantity: 1,
+      });
+    }
+    for (const f of FILLINGS.filter((x) => fillings.includes(x.id))) {
+      items.push({ name: `${f.name}. ${f.from}${suffix}`, amount: cents(f.price), quantity: 1 });
+    }
+    if (cardMode === "mail") {
+      items.push({ name: `Card by mail${suffix}`, amount: cents(5), quantity: 1 });
+    }
+
+    setPaying(true);
+    setPayError("");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
+      });
+      const data = (await response.json().catch(() => null)) as
+        | { url?: string; error?: string }
+        | null;
+      if (response.ok && data?.url) {
+        window.location.href = data.url;
+        return;
+      }
+      setPayError(data?.error ?? "Payment is not set up yet.");
+    } catch {
+      setPayError("Payment could not start. Please try again.");
+    }
+    setPaying(false);
   }
 
   function toggleBundlePick(id: string) {
@@ -435,8 +496,9 @@ export default function TiersDemo() {
           <p className={styles.line}>Commission. {calls} call. {versions} versions.</p>
         )}
         <p className={styles.total}>Total ${total}. Due today ${dueToday}.</p>
-        <button type="button" className={styles.bigButton} onClick={() => setStep("done")}>
-          Pre-order. Pay ${dueToday}
+        {payError && <p className={styles.line}>{payError}</p>}
+        <button type="button" className={styles.bigButton} onClick={checkout} disabled={paying}>
+          {paying ? "Opening payment..." : `Pre-order. Pay $${dueToday}`}
         </button>
       </section>
     );
@@ -445,7 +507,9 @@ export default function TiersDemo() {
   return (
     <section className={styles.panel}>
       <p className={styles.stepLabel}>Done</p>
-      <p className={styles.line}>Pre-order placed. Demo only. No payment taken.</p>
+      <p className={styles.line}>
+        {paid ? "Payment received. Thank you. We will be in touch." : "Pre-order placed."}
+      </p>
       <button
         type="button"
         className={styles.bigButton}
