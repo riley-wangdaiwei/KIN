@@ -13,12 +13,6 @@ const SWATCHES = [
   { name: "Yellow", value: "#e3b93e" },
 ];
 
-const ADD_ONS = [
-  { id: "extra-person", label: "One more person in the scene", price: 8 },
-  { id: "extra-scene", label: "One more scene", price: 10 },
-  { id: "handwritten", label: "Handwritten note by the artist", price: 5 },
-];
-
 export default function TiersDemo() {
   const [tier, setTier] = useState<TierId>("template");
 
@@ -29,18 +23,16 @@ export default function TiersDemo() {
   const templatePrice = 10;
   const templateTotal = templatePrice + (card ? 5 : 0);
 
-  // Tier B add-ons
-  const [addOns, setAddOns] = useState<string[]>([]);
-  const formTotal =
-    30 + ADD_ONS.filter((a) => addOns.includes(a.id)).reduce((s, a) => s + a.price, 0);
+  // Tier B form demo, flat $30
+  const [occasion, setOccasion] = useState("Birthday");
+  const [formNames, setFormNames] = useState("Mia and Leo");
+  const [formMessage, setFormMessage] = useState("Two years, two cities, one cat.");
+  const [formStyle, setFormStyle] = useState("Warm and funny");
 
   // Tier A counters
   const [calls, setCalls] = useState(1);
   const [versions, setVersions] = useState(2);
   const commissionTotal = calls * 20 + versions * 35;
-
-  const toggleAddOn = (id: string) =>
-    setAddOns((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
   return (
     <div>
@@ -139,28 +131,56 @@ export default function TiersDemo() {
       {tier === "form" && (
         <section className={styles.panel}>
           <h2 className={styles.heading}>Tier B. Form custom</h2>
-          <p className={styles.price}>$30 fixed</p>
+          <p className={styles.price}>$30 flat</p>
           <div className={styles.body}>
             <p>
-              You fill in a form. Your story, your photos, what you want to say. The artist reads
-              it and makes your gift quickly, by hand.
+              You fill in a form. The occasion. The names. What you want to say. The artist sees
+              your form and makes your gift.
             </p>
-            <p>The price is fixed before you start. Want more in it? Add it below. Each add-on has its price up front.</p>
+            <p>One price. $30. Fill it in and the artist cooks from it.</p>
           </div>
 
           <div className={styles.demo}>
-            <p className={styles.demoLabel}>Add-ons</p>
-            {ADD_ONS.map((a) => (
-              <label key={a.id} className={styles.check}>
-                <input
-                  type="checkbox"
-                  checked={addOns.includes(a.id)}
-                  onChange={() => toggleAddOn(a.id)}
-                />
-                {a.label}. +${a.price}
-              </label>
-            ))}
-            <p className={styles.total}>Total ${formTotal}</p>
+            <p className={styles.demoLabel}>Try the form</p>
+            <label className={styles.field}>
+              Occasion
+              <select value={occasion} onChange={(e) => setOccasion(e.target.value)}>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Thank you</option>
+                <option>Just because</option>
+              </select>
+            </label>
+            <label className={styles.field}>
+              Names
+              <input
+                value={formNames}
+                maxLength={40}
+                onChange={(e) => setFormNames(e.target.value)}
+                placeholder="Mia and Leo"
+              />
+            </label>
+            <label className={styles.field}>
+              Your message
+              <textarea
+                value={formMessage}
+                maxLength={120}
+                rows={2}
+                onChange={(e) => setFormMessage(e.target.value)}
+                placeholder="Two years, two cities, one cat."
+              />
+            </label>
+            <label className={styles.field}>
+              Style
+              <select value={formStyle} onChange={(e) => setFormStyle(e.target.value)}>
+                <option>Warm and funny</option>
+                <option>Quiet and tender</option>
+                <option>Bold and bright</option>
+              </select>
+            </label>
+            <p className={styles.total}>
+              {occasion} for {formNames.trim() || "Mia and Leo"}. {formStyle}. Total $30
+            </p>
           </div>
         </section>
       )}
