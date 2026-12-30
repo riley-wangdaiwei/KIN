@@ -410,7 +410,7 @@ export default function PlaygroundExperience() {
 
       <div className={styles.endingSection} ref={endingRef}>
         <div className={styles.ending}>
-          <Link href="/my-gifting-identity">
+          <Link href="/tiers">
             <Image
               src="/rekin-tell-us-white.png"
               alt="Tell us who you have in mind."

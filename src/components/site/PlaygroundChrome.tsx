@@ -223,9 +223,9 @@ export default function PlaygroundChrome({
         </Link>
         <Link
           className={`${styles.meeting} kin-glass-hover`}
-          href="/my-gifting-identity"
+          href="/tiers"
         >
-          Start your gift with a one minute quiz
+          Find the gift we made just for you
         </Link>
         <button
           className={styles.login}
