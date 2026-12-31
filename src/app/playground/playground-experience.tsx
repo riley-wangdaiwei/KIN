@@ -91,7 +91,7 @@ const chapters: {
             description: "How the artist turned what you shared about the recipient into this gift.",
           },
         ],
-        conclusion: "When it's ready, you send them a private link. Free with a partner-store purchase, and free for Emory, Sciences Po, and Kingston School of Art students. Or we will mail you one for $5.",
+        conclusion: "When it's ready, you send them a private link. We will mail you one for $5.",
       },
     ],
   },
