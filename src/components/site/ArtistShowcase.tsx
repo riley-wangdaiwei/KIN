@@ -308,19 +308,6 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
           {[active.region, active.line].filter(Boolean).length > 0
             ? ` · ${[active.region, active.line].filter(Boolean).join(" · ")}`
             : ""}
-          {active.portfolio ? (
-            <>
-              {" · "}
-              <a
-                className={styles.introLink}
-                href={active.portfolio}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Portfolio
-              </a>
-            </>
-          ) : null}
         </p>
         {active.bio ? <p className={styles.introBio}>{active.bio}</p> : null}
       </div>
