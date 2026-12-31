@@ -1,8 +1,68 @@
-/* No hero header on /artists: the content starts below the fixed
-   chrome with the same top clearance the hero used to give
-   (clamp(7rem, 12vh, 9rem) — see .playgroundPage .textHero). */
-.top {
-  padding-top: clamp(5.5rem, 9vh, 7rem);
+/* One-frame artists page: wall, center intro, small name + country
+   text at the very bottom. No tier headings, no page scroll on
+   desktop. Contact-form classes below are shared with
+   artist-contact-form.tsx. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  padding-top: clamp(4.25rem, 8vh, 5.5rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bottom {
+  margin-top: auto;
+  padding: 0.9rem var(--kin-page-gutter) 1.1rem;
+}
+
+.communityList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.18rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.communityList li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.45rem;
+  align-items: baseline;
+  color: var(--kin-white);
+  font-family: var(--kin-ui-sans);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.communityCountry {
+  color: var(--kin-light-gray);
+  text-transform: none;
+}
+
+.more {
+  margin: 0.7rem 0 0;
+  color: var(--kin-light-gray);
+  font-family: var(--kin-ui-sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 56rem) {
+  .frame {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .communityList {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
 }
 
 .contactForm {
@@ -130,72 +190,3 @@
   text-decoration: underline;
 }
 
-.more {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
-  margin-top: 3rem;
-}
-
-.more p {
-  margin: 0;
-  color: var(--kin-light-gray);
-  font-family: var(--kin-ui-sans);
-  font-size: 0.85rem;
-}
-
-.tierHeading {
-  margin: 0 0 1.5rem;
-  font-family: var(--kin-display-serif);
-  font-size: clamp(1.75rem, 3.1vw, 3rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  color: var(--kin-white);
-}
-
-.community {
-  margin-top: 4rem;
-}
-
-.communityList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 0.4rem 2.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.communityList li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.6rem;
-  align-items: baseline;
-  color: var(--kin-white);
-  font-family: var(--kin-ui-sans);
-  font-size: 0.95rem;
-}
-
-.communityCountry {
-  color: var(--kin-light-gray);
-}
-
-.featured {
-  position: relative;
-}
-
-.featuredHeading {
-  position: absolute;
-  top: 0.5rem;
-  left: 0;
-  z-index: 2;
-  margin: 0;
-}
-
-@media (max-width: 56rem) {
-  .featuredHeading {
-    position: static;
-    margin-bottom: 1.5rem;
-  }
-}

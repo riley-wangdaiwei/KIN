@@ -1,24 +1,194 @@
-/* The /artists split breaks out of the narrow editorial column
-   (.content is min(60vw, 55rem), which squeezed the jar, the name
-   column and the photos into the left ~60% of the page and left the
-   right third empty): the split spans gutter-to-gutter across the
-   viewport — the wheel centered in the left half, the photos in the
-   right half. The photos take the wider share and are substantially
-   larger than before, but still inside the page gutters, never
-   full-bleed. The .content box starts at the left gutter already,
-   so no negative margin is needed — only the wider width. */
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
+/* Artists wall: featured big pictures panel against panel, no gap,
+   sliding slowly sideways. Full viewport width, breaking out of the
+   editorial column. The jar and name axis sit small at the far
+   left, over the left picture. The center panel is the current
+   artist; its intro line sits underneath, centered. */
+
+.wallWrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.wall {
+  position: relative;
+  flex: 1;
+  min-height: 16rem;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.panel {
+  position: relative;
+  flex: none;
+  width: min(38vw, 36rem);
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: #2a1a5e;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--kin-white);
+  outline-offset: -2px;
+}
+
+/* Smaller works underneath: two halves, seamless. */
+.smallMosaic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.smallHalf {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Big picture tiles: 3 by 2, each showing its slice of the whole
+   (background-size 300% 200%), together seamless. On hover they
+   shatter apart and fade, revealing the small works below. */
+.tile {
+  position: absolute;
+  width: calc(100% / 3 + 1px);
+  height: calc(50% + 1px);
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.shattered .tile {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.94);
+  opacity: 0.12;
+}
+
+/* Jar + names, shrunk, far left over the wall. */
+.axis {
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  z-index: 5;
+  display: flex;
   align-items: center;
-  width: calc(100vw - 2 * var(--kin-page-gutter));
-  margin-top: 0.5rem;
+  gap: 0.35rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.jar {
+  flex: none;
+  filter: drop-shadow(0 2px 10px rgb(0 0 0 / 45%));
+}
+
+.names {
+  position: relative;
+  width: 9.5rem;
+  height: 150px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+.name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--kin-white);
+  cursor: pointer;
+  font-family: var(--kin-ui-sans);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 70%);
+  pointer-events: auto;
+}
+
+.nameActive {
+  font-weight: 700;
+}
+
+.name:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.intro {
+  margin: 0.65rem 0 0;
+  text-align: center;
+  color: var(--kin-light-gray);
+  font-family: var(--kin-ui-sans);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.introName {
+  color: var(--kin-white);
+  font-weight: 700;
 }
 
 @media (max-width: 56rem) {
-  .split {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  .wall {
+    flex: none;
+    height: min(54dvh, 30rem);
+  }
+
+  .panel {
+    width: 78vw;
+  }
+
+  .names {
+    width: 7.5rem;
+  }
+
+  .name {
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: opacity 0.2s ease;
+  }
+
+  .shattered .tile {
+    transform: none;
+    opacity: 0.08;
   }
 }
