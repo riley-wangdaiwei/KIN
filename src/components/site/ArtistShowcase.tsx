@@ -230,15 +230,19 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                   {/* Underneath: the artist's smaller works, two
                       halves, no gap. */}
                   {small ? (
-                    <span className={styles.smallMosaic} aria-hidden="true">
-                      <span
-                        className={styles.smallHalf}
-                        style={{ backgroundImage: `url(${small[0]})` }}
-                      />
-                      <span
-                        className={styles.smallHalf}
-                        style={{ backgroundImage: `url(${small[1]})` }}
-                      />
+                    <span
+                      className={`${styles.smallMosaic} ${
+                        small.length > 2 ? styles.smallGrid : ""
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {small.map((src, i) => (
+                        <span
+                          key={i}
+                          className={styles.smallHalf}
+                          style={{ backgroundImage: `url("${src}")` }}
+                        />
+                      ))}
                     </span>
                   ) : null}
                   {/* On top: the big picture. Hover simply fades it
@@ -247,7 +251,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                     <span
                       aria-hidden="true"
                       className={styles.bigPic}
-                      style={{ backgroundImage: `url(${large})` }}
+                      style={{ backgroundImage: `url("${large}")` }}
                     />
                   ) : null}
                 </button>
@@ -298,12 +302,28 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
       </div>
 
       {/* Small intro under the center picture. */}
-      <p className={styles.intro} data-testid="artist-intro">
-        <span className={styles.introName}>{active.name}</span>
-        {[active.region, active.line].filter(Boolean).length > 0
-          ? ` · ${[active.region, active.line].filter(Boolean).join(" · ")}`
-          : ""}
-      </p>
+      <div className={styles.intro} data-testid="artist-intro">
+        <p className={styles.introLine}>
+          <span className={styles.introName}>{active.name}</span>
+          {[active.region, active.line].filter(Boolean).length > 0
+            ? ` · ${[active.region, active.line].filter(Boolean).join(" · ")}`
+            : ""}
+          {active.portfolio ? (
+            <>
+              {" · "}
+              <a
+                className={styles.introLink}
+                href={active.portfolio}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Portfolio
+              </a>
+            </>
+          ) : null}
+        </p>
+        {active.bio ? <p className={styles.introBio}>{active.bio}</p> : null}
+      </div>
     </div>
   );
 }

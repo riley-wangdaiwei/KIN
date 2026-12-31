@@ -50,11 +50,18 @@
   outline-offset: -2px;
 }
 
-/* Smaller works underneath: two halves, seamless. */
+/* Smaller works underneath: two halves, seamless. Six works
+   (Kassandra) become a seamless 3 x 2 grid. */
 .smallMosaic {
   position: absolute;
   inset: 0;
   display: flex;
+}
+
+.smallGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
 }
 
 .smallHalf {
@@ -150,12 +157,29 @@
 }
 
 .intro {
-  margin: 0.65rem 0 0;
+  margin: 0.65rem auto 0;
+  max-width: 44rem;
+  padding: 0 1rem;
   text-align: center;
   color: var(--kin-light-gray);
   font-family: var(--kin-ui-sans);
   font-size: 0.8rem;
   line-height: 1.35;
+}
+
+.introLine {
+  margin: 0;
+}
+
+.introBio {
+  margin: 0.3rem 0 0;
+  font-size: 0.74rem;
+}
+
+.introLink {
+  color: var(--kin-white);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .introName {

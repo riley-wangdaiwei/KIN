@@ -11,9 +11,13 @@
 // the collection "Rhemma Meals" with a double m; the artist herself
 // is Rhema.
 
+import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
+
 export type ArtistPhotos = {
   large: string;
-  small: [string, string];
+  // Hover works: two halves for most artists, a seamless grid when
+  // more are supplied (Kassandra: six).
+  small: string[];
 };
 
 export type ArtistEntry = {
@@ -21,6 +25,8 @@ export type ArtistEntry = {
   name: string;
   region?: string;
   line?: string;
+  bio?: string;
+  portfolio?: string;
   photos?: ArtistPhotos;
 };
 
@@ -51,10 +57,12 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     id: "kassandra-gandionco",
     name: "Kassandra Gandionco",
     region: "Philippines",
-    line: "I thrive when I\u2019m making",
+    bio: "Kassandra Gandionco is a fashion designer and visual artist with a background in fashion design, styling, and graphic design. She enjoys exploring creative concepts through illustration, patterns, and visual storytelling, bringing ideas to life through thoughtful design and attention to detail. Her work combines creativity with a love for art, fashion, and design.",
+    portfolio:
+      "https://drive.google.com/file/d/16cCoqWy7ekbG-8LSvh3bnddSWGsCMiD_/view?usp=sharing",
     photos: {
       large: "/kassandra_2.jpg",
-      small: ["/kassandra_1.jpg", "/kassandra_3.jpg"],
+      small: KASSANDRA_HOVER_IMAGES,
     },
   },
   {
