@@ -354,3 +354,15 @@
 .cardTypeImage { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .cardTypeBack { display: block; width: 46%; aspect-ratio: 3 / 2; object-fit: cover; margin-top: 0.4rem; }
 .cardPicked .cardTypeImage { outline: 3px solid var(--kin-white); outline-offset: -3px; }
+
+.preview { background-color: #f6f1e7; color: #222; }
+.characters { display: flex; gap: 2.2rem; margin: 1.2rem 0 0.4rem; }
+.character { display: flex; flex-direction: column; align-items: center; width: 4rem; }
+.hair { display: block; width: 3.4rem; height: 1.7rem; border-radius: 3.4rem 3.4rem 0.4rem 0.4rem; transition: background-color var(--kin-transition); }
+.face { display: block; width: 2.6rem; height: 2.2rem; margin-top: -0.5rem; border-radius: 0 0 2.6rem 2.6rem; background: #e8b98d; }
+.body { display: block; width: 3rem; height: 2.6rem; margin-top: 0.3rem; border-radius: 1.4rem 1.4rem 0 0; background: #444; }
+.albumFrame { border: 0.7rem solid; padding: 1.2rem; background: #fffdf8; transition: border-color var(--kin-transition); }
+.route { display: flex; align-items: center; margin: 1.4rem 0 0.2rem; }
+.pin { flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); transition: background-color var(--kin-transition); }
+.routeLine { flex: 1; border-top: 3px dashed; transition: border-top-color var(--kin-transition); }
+.calDayOn { outline-width: 3px; font-weight: 700; }

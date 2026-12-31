@@ -64,7 +64,13 @@ const CARD_TYPES = [
 
 const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
 
-const COLORS = ["#6a4fc6", "#c64f6a", "#4f8ac6", "#4fc68a", "#c6a44f"];
+const COLOR_TWEAKS: Record<string, { label: string; colors: string[] }> = {
+  world: { label: "Hair color", colors: ["#1a1a1a", "#6b3f2a", "#d9b45b", "#b34a2e", "#e58bb1"] },
+  calendar: { label: "Circled date color", colors: ["#c63d3d", "#6a4fc6", "#2e7d5b", "#c67a1f", "#2b5ea7"] },
+  album: { label: "Frame color", colors: ["#6a4fc6", "#b34a2e", "#2e7d5b", "#1a1a1a", "#c6a44f"] },
+  map: { label: "Pin and route color", colors: ["#c63d3d", "#6a4fc6", "#2e7d5b", "#c67a1f", "#2b5ea7"] },
+  poetry: { label: "Paper color", colors: ["#f6ecd9", "#f3d9dc", "#d9ead9", "#d7e5f2", "#e3dcf5"] },
+};
 
 export default function TiersDemo() {
   const [step, setStep] = useState<Step>("pick");
@@ -72,7 +78,7 @@ export default function TiersDemo() {
   const [bundle, setBundle] = useState(false);
   const [tier, setTier] = useState<TierId>("template");
   const [name, setName] = useState("");
-  const [color, setColor] = useState(COLORS[0]);
+  const [color, setColor] = useState(COLOR_TWEAKS.world.colors[0]);
   const [fillings, setFillings] = useState<string[]>([]);
   const [cardMode, setCardMode] = useState<"none" | "mail" | "store">("none");
   const [cardType, setCardType] = useState("regular");
@@ -114,6 +120,7 @@ export default function TiersDemo() {
   const dueToday = !bundle && tier === "commission" ? total / 2 : total;
 
   function openTemplate(id: string) {
+    setColor(COLOR_TWEAKS[id].colors[0]);
     setBundle(false);
     setPicked([id]);
     setStep("tiers");
@@ -277,13 +284,13 @@ export default function TiersDemo() {
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jack and Jill" />
             </label>
             <div className={styles.field}>
-              Color
+              {COLOR_TWEAKS[first.id].label}
               <div className={styles.swatches}>
-                {COLORS.map((c) => (
+                {COLOR_TWEAKS[first.id].colors.map((c) => (
                   <button
                     key={c}
                     type="button"
-                    aria-label={c}
+                    aria-label={`${COLOR_TWEAKS[first.id].label} ${c}`}
                     className={c === color ? styles.swatchActive : styles.swatch}
                     style={{ backgroundColor: c }}
                     onClick={() => setColor(c)}
@@ -291,10 +298,19 @@ export default function TiersDemo() {
                 ))}
               </div>
             </div>
-            <div className={styles.preview} style={{ backgroundColor: color }}>
+            <div className={styles.preview} style={first.id === "poetry" ? { backgroundColor: color } : undefined}>
               {first.id === "world" && (
                 <>
                   <p className={styles.previewName}>{name || "Mia and Leo"}</p>
+                  <div className={styles.characters} aria-hidden="true">
+                    {[0, 1].map((i) => (
+                      <span key={i} className={styles.character}>
+                        <span className={styles.hair} style={{ backgroundColor: color }} />
+                        <span className={styles.face} />
+                        <span className={styles.body} />
+                      </span>
+                    ))}
+                  </div>
                   <p className={styles.previewLine}>Their street. Tap the bakery. First date pops up.</p>
                   <p className={styles.previewLine}>Style: {worldStyle}</p>
                 </>
@@ -305,7 +321,7 @@ export default function TiersDemo() {
                   <p className={styles.previewLine}>Your photo on top. For {name || "Sam"}.</p>
                   <p className={styles.calRow}>
                     {Array.from({ length: 14 }, (_, i) => (
-                      <span key={i} className={i === 13 ? styles.calDayOn : styles.calDay}>
+                      <span key={i} className={i === 13 ? styles.calDayOn : styles.calDay} style={i === 13 ? { outlineColor: color, color } : undefined}>
                         {i + 1}
                       </span>
                     ))}
@@ -314,19 +330,26 @@ export default function TiersDemo() {
                 </>
               )}
               {first.id === "album" && (
-                <>
+                <div className={styles.albumFrame} style={{ borderColor: color }}>
                   <p className={styles.previewName}>
                     {["The beach", "Her laugh", "Home again"][page]}
                   </p>
                   <p className={styles.previewLine}>
                     Page {page + 1} of 3. For {name || "Sam"}.
                   </p>
-                </>
+                </div>
               )}
               {first.id === "map" && (
                 <>
                   <p className={styles.previewName}>{name || "Us, so far"}</p>
-                  <p className={styles.previewLine}>● Lisbon&nbsp;&nbsp;● Kyoto&nbsp;&nbsp;● Home</p>
+                  <div className={styles.route} aria-hidden="true">
+                    <span className={styles.pin} style={{ backgroundColor: color }} />
+                    <span className={styles.routeLine} style={{ borderTopColor: color }} />
+                    <span className={styles.pin} style={{ backgroundColor: color }} />
+                    <span className={styles.routeLine} style={{ borderTopColor: color }} />
+                    <span className={styles.pin} style={{ backgroundColor: color }} />
+                  </div>
+                  <p className={styles.previewLine}>Lisbon&nbsp;&nbsp;Kyoto&nbsp;&nbsp;Home</p>
                   <p className={styles.previewLine}>Tap a pin. A photo opens.</p>
                 </>
               )}
