@@ -12,11 +12,15 @@ const labels: Record<string, string> = {
   concept: "Concept",
   occasion: "Who / occasion",
   structure: "Structure",
-  layers: "Customer tweaks",
+  variations: "Variations designed in",
   materials: "Materials links",
   sampleText: "Sample text",
-  needs: "Needs from R3kin",
+  tierBTweaks: "Tier B specific tweaks",
+  tierBQuestions: "Tier B questionnaire",
+  tierBInputs: "Tier B customer inputs",
+  commission: "Commissions / process",
   timeline: "Timeline",
+  needs: "Needs from R3kin",
   questions: "Questions",
 };
 
