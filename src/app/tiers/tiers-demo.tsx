@@ -107,8 +107,13 @@ export default function TiersDemo() {
     (sum, f) => sum + f.price,
     0,
   );
+  const bundlePrice =
+    chosen.length === 2
+      ? Math.max(chosen[0].price, chosen[1].price) +
+        Math.min(chosen[0].price, chosen[1].price) / 2
+      : 0;
   const base = bundle
-    ? 10
+    ? bundlePrice
     : tier === "template"
       ? (first?.price ?? 0)
       : tier === "form"
@@ -134,7 +139,7 @@ export default function TiersDemo() {
     if (bundle) {
       items.push({
         name: `Bundle. ${chosen.map((t) => t.name).join(" + ")}`,
-        amount: cents(10),
+        amount: cents(bundlePrice),
         quantity: 1,
       });
     } else if (first && tier === "template") {
@@ -210,7 +215,7 @@ export default function TiersDemo() {
             <img src="/gift_artists.jpg" alt="" className={styles.cardImage} />
             <span className={styles.cardMeta}>
               <span>Bundle up</span>
-              <span className={styles.price}>2 for $10</span>
+              <span className={styles.price}>Second half price</span>
             </span>
           </button>
         </div>
@@ -245,7 +250,10 @@ export default function TiersDemo() {
           })}
         </div>
         <p className={styles.total}>
-          {picked.length}/2{picked.length === 2 ? " · $10" : ""}
+          {picked.length}/2
+          {picked.length === 2
+            ? ` · $${bundlePrice.toFixed(2)} · second half price`
+            : ""}
         </p>
         {picked.length === 2 && (
           <button type="button" className={styles.bigButton} onClick={() => setStep("fillings")}>
