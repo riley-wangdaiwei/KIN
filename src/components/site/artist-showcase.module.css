@@ -109,6 +109,36 @@
   grid-row: 4 / 6;
 }
 
+/* Four works (Jason): varied seamless mosaic, unequal columns
+   and heights, close to natural aspect. Order: Polaris vehicles
+   (square), character sketches (landscape), comic book spread
+   (square), The Crypties (portrait). */
+.smallGrid4 {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+}
+
+.smallGrid4 > .smallHalf:nth-child(1) {
+  grid-column: 1 / 7;
+  grid-row: 1 / 12;
+}
+
+.smallGrid4 > .smallHalf:nth-child(2) {
+  grid-column: 7 / 12;
+  grid-row: 1 / 8;
+}
+
+.smallGrid4 > .smallHalf:nth-child(3) {
+  grid-column: 7 / 12;
+  grid-row: 8 / 21;
+}
+
+.smallGrid4 > .smallHalf:nth-child(4) {
+  grid-column: 1 / 7;
+  grid-row: 12 / 21;
+}
+
 .smallHalf {
   flex: 1;
   min-height: 0;

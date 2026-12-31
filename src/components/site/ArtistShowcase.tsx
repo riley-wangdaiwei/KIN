@@ -232,7 +232,11 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                   {small ? (
                     <span
                       className={`${styles.smallMosaic} ${
-                        small.length > 2 ? styles.smallGrid : ""
+                        small.length === 4
+                          ? styles.smallGrid4
+                          : small.length > 2
+                            ? styles.smallGrid
+                            : ""
                       }`}
                       aria-hidden="true"
                     >

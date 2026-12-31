@@ -12,6 +12,7 @@
 // is Rhema.
 
 import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
+import { JASON_HOVER_IMAGES } from "./jason-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -66,9 +67,10 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     id: "jason-t-kruse",
     name: "Jason T Kruse",
     region: "United States",
+    bio: 'Illustrator, animator, and storyteller with years of experience in the industry including creator of the television show, "World of Quest" based on my graphic novels of the same name.',
     photos: {
       large: "/jason_1.jpg",
-      small: ["/jason_2.jpg", "/jason_3.jpg"],
+      small: JASON_HOVER_IMAGES,
     },
   },
   {
