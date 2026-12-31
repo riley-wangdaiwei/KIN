@@ -13,14 +13,19 @@
 }
 
 .bottom {
+  align-self: flex-start;
   margin-top: auto;
-  padding: 0.7rem var(--kin-page-gutter) 3.4rem;
+  /* Sit above the fixed bottom banner, as a compact left chunk. */
+  padding: 0.7rem var(--kin-page-gutter) 4.6rem;
+  max-width: min(42rem, 100%);
+  box-sizing: border-box;
 }
 
 .communityList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 0.18rem 2rem;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: start;
+  gap: 0.12rem 1.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -61,7 +66,8 @@
   }
 
   .communityList {
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.12rem 1rem;
   }
 }
 
