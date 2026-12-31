@@ -1,0 +1,13 @@
+.panel { padding: 0 0 clamp(1.3rem, 2.7vw, 2.4rem); }
+.stepLabel { margin: 0 0 1.2rem; font-family: var(--kin-display-serif); font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1; color: var(--kin-white); }
+.big { margin: 0 0 1rem; font-family: var(--kin-display-serif); font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.05; color: var(--kin-white); }
+.line { margin: 0 0 1rem; color: var(--kin-light-gray); font-family: var(--kin-reading-serif); font-size: var(--kin-copy-size); line-height: 1.25; max-width: 34rem; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-family: var(--kin-display-serif); font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 700; color: var(--kin-light-gray); }
+.list { display: grid; gap: 0.2rem; max-width: 34rem; }
+.row { display: flex; justify-content: space-between; gap: 2rem; padding: 0.7rem 0; font-family: var(--kin-display-serif); font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 700; line-height: 1.05; color: var(--kin-light-gray); }
+.add { color: var(--kin-white); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+.bigButton { display: block; padding: 0; font-family: var(--kin-display-serif); font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.05; color: var(--kin-white); text-decoration: underline; text-underline-offset: 0.25em; }
+.bigButton:hover { color: var(--kin-light-gray); }
+
+.bigButton { background: none; border: none; cursor: pointer; text-align: left; }
+.bigButton:disabled { opacity: 0.6; cursor: wait; }

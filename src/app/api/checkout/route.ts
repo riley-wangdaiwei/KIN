@@ -55,11 +55,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid items." }, { status: 400 });
   }
 
+  const returnPath =
+    (body as Record<string, unknown>)?.returnPath === "/founding"
+      ? "/founding"
+      : "/tiers";
   const origin = new URL(request.url).origin;
   const params = new URLSearchParams();
   params.set("mode", "payment");
-  params.set("success_url", `${origin}/tiers?paid=1`);
-  params.set("cancel_url", `${origin}/tiers?cancelled=1`);
+  params.set("success_url", `${origin}${returnPath}?paid=1`);
+  params.set("cancel_url", `${origin}${returnPath}?cancelled=1`);
   items.forEach((item, index) => {
     params.set(`line_items[${index}][price_data][currency]`, "usd");
     params.set(`line_items[${index}][price_data][product_data][name]`, item.name);
