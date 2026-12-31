@@ -57,9 +57,9 @@ const FILLINGS = [
 ];
 
 const CARD_TYPES = [
-  { id: "folded", name: "Folded card", price: 10, note: "Opens like a greeting card.", front: "/cards/card-folded.svg", back: "" },
-  { id: "seed", name: "Seed card", price: 8, note: "Plant this card. It grows.", front: "/cards/card-seed-front.svg", back: "/cards/card-seed-back.svg" },
-  { id: "regular", name: "Regular card", price: 5, note: "The classic purple card.", front: "/cards/card-regular-front.svg", back: "/cards/card-regular-back.svg" },
+  { id: "folded", name: "Folded card", price: 8.5, note: "Opens like a greeting card.", front: "/cards/card-folded.svg", back: "" },
+  { id: "seed", name: "Seed card", price: 6.5, note: "Plant this card. It grows.", front: "/cards/card-seed-front.svg", back: "/cards/card-seed-back.svg" },
+  { id: "regular", name: "Regular card", price: 3.5, note: "The classic purple card.", front: "/cards/card-regular-front.svg", back: "/cards/card-regular-back.svg" },
 ];
 
 const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
@@ -484,7 +484,7 @@ export default function TiersDemo() {
               )}
               <span className={styles.cardMeta}>
                 <span>{c.name}<span className={styles.example}>{c.note}</span></span>
-                <span className={styles.price}>+${c.price}</span>
+                <span className={styles.price}>+${c.price.toFixed(2)}</span>
               </span>
             </button>
           ))}
@@ -492,12 +492,12 @@ export default function TiersDemo() {
         <div className={styles.list}>
           <button type="button" className={cardMode === "mail" ? styles.rowPicked : styles.row} onClick={() => setCardMode("mail")}>
             <span>Mail me this card</span>
-            <span>+${cardPrice}</span>
+            <span>+${cardPrice.toFixed(2)}</span>
           </button>
           <button type="button" className={cardMode === "store" ? styles.rowPicked : styles.row} onClick={() => setCardMode("store")}>
             <span>
               I got one free in a partner store
-              <span className={styles.example}>With a purchase, or as an Emory, Sciences Po, or Kingston School of Art student. Save ${cardPrice}.</span>
+              <span className={styles.example}>With a purchase, or as an Emory, Sciences Po, or Kingston School of Art student. Save ${cardPrice.toFixed(2)}.</span>
             </span>
             <span>Free</span>
           </button>
@@ -506,7 +506,7 @@ export default function TiersDemo() {
             <span>Free</span>
           </button>
         </div>
-        <p className={styles.total}>Total ${total}</p>
+        <p className={styles.total}>Total ${total.toFixed(2)}</p>
         <button type="button" className={styles.bigButton} onClick={() => setStep("review")}>
           Continue
         </button>
@@ -527,18 +527,18 @@ export default function TiersDemo() {
         {FILLINGS.filter((f) => fillings.includes(f.id)).map((f) => (
           <p key={f.id} className={styles.line}>{f.name}. {f.from}. ${f.price}</p>
         ))}
-        {cardMode === "mail" && <p className={styles.line}>{selectedCard.name} by mail. ${cardPrice}</p>}
-        {cardMode === "store" && <p className={styles.line}>{selectedCard.name} free with a purchase at a partner store, or free for Emory, Sciences Po, and Kingston School of Art students. Save ${cardPrice}.</p>}
+        {cardMode === "mail" && <p className={styles.line}>{selectedCard.name} by mail. ${cardPrice.toFixed(2)}</p>}
+        {cardMode === "store" && <p className={styles.line}>{selectedCard.name} free with a purchase at a partner store, or free for Emory, Sciences Po, and Kingston School of Art students. Save ${cardPrice.toFixed(2)}.</p>}
         {!bundle && tier === "form" && (
           <p className={styles.line}>Form. {occasion}. {style}.</p>
         )}
         {!bundle && tier === "commission" && (
           <p className={styles.line}>Commission. {calls} call. {versions} versions.</p>
         )}
-        <p className={styles.total}>Total ${total}. Due today ${dueToday}.</p>
+        <p className={styles.total}>Total ${total.toFixed(2)}. Due today ${dueToday.toFixed(2)}.</p>
         {payError && <p className={styles.line}>{payError}</p>}
         <button type="button" className={styles.bigButton} onClick={checkout} disabled={paying}>
-          {paying ? "Opening payment..." : `Pre-order. Pay $${dueToday}`}
+          {paying ? "Opening payment..." : `Pre-order. Pay $${dueToday.toFixed(2)}`}
         </button>
       </section>
     );
