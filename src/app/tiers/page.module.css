@@ -17,6 +17,12 @@
   max-width: 34rem;
 }
 
+/* Card step: breathing room between the card types and
+   the mail / store / link-only rows below them. */
+.listSpaced {
+  margin-top: 2.5rem;
+}
+
 .row,
 .rowPicked {
   display: flex;

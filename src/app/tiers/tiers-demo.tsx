@@ -512,7 +512,7 @@ export default function TiersDemo() {
             </button>
           ))}
         </div>
-        <div className={styles.list}>
+        <div className={`${styles.list} ${styles.listSpaced}`}>
           <button type="button" className={cardMode === "mail" ? styles.rowPicked : styles.row} onClick={() => setCardMode("mail")}>
             <span>Mail me this card</span>
             <span>+${cardPrice.toFixed(2)}</span>
