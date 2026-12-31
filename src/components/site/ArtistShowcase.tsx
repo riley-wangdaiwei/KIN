@@ -11,24 +11,25 @@ import styles from "./artist-showcase.module.css";
 // center of the screen is the current artist; a small intro line
 // sits under it. The jar and its name column shrink to the far
 // left of the wall and may cover the left picture. Hovering a big
-// picture shatters it into fragments, revealing that artist's
-// smaller works underneath, still seamless. Hover pauses the slide.
+// picture simply swaps it for that artist's two smaller works,
+// seamless halves, no fragment animation. The position is always
+// normalized into [0, count), so wheel/drag/tween wrap forever in
+// both directions over the cloned panels: no end, no empty space.
 const WHEEL_ROWS_PER_PX = 0.008;
 const WHEEL_MAX_ROWS = 2;
 const INITIAL_INDEX = 1; // rests on Rhema, like the original axis
-const TILES = [
-  { x: 0, y: 0, dx: -14, dy: -10, r: -2.4 },
-  { x: 1, y: 0, dx: 4, dy: -16, r: 1.8 },
-  { x: 2, y: 0, dx: 16, dy: -8, r: 2.6 },
-  { x: 0, y: 1, dx: -16, dy: 10, r: 2.2 },
-  { x: 1, y: 1, dx: -3, dy: 16, r: -1.6 },
-  { x: 2, y: 1, dx: 14, dy: 12, r: -2.8 },
-];
-
 function wrapOffset(value: number, count: number): number {
   let wrapped = ((value % count) + count) % count;
   if (wrapped > count / 2) wrapped -= count;
   return wrapped;
+}
+
+// Infinite loop: fold any position back into [0, count). The track
+// renders three copies, so position p and p +/- count look identical;
+// normalizing on every update means the wall can roll forever in
+// either direction and never runs off the cloned panels.
+function normalizePosition(value: number, count: number): number {
+  return ((value % count) + count) % count;
 }
 
 export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
@@ -50,6 +51,15 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
   const activeIndex =
     count === 0 ? -1 : ((Math.round(position) % count) + count) % count;
   const active = activeIndex >= 0 ? items[activeIndex] : undefined;
+
+  const commitPosition = useCallback(
+    (next: number) => {
+      const normalized = normalizePosition(next, count);
+      positionRef.current = normalized;
+      setPosition(normalized);
+    },
+    [count],
+  );
 
   // Measure one panel so the track can center the current panel.
   useEffect(() => {
@@ -77,16 +87,14 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
         const t = Math.min(1, (now - tween.start) / 650);
         const eased = 1 - Math.pow(1 - t, 3);
         const next = tween.from + (tween.to - tween.from) * eased;
-        positionRef.current = next;
-        setPosition(next);
+        commitPosition(next);
         if (t >= 1) tweenRef.current = null;
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
-
+  }, [commitPosition]);
 
   // Original axis behavior: mouse wheel rolls it by hand, manual only.
   useEffect(() => {
@@ -97,13 +105,11 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
       tweenRef.current = null;
       const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
       const rows = Math.max(-WHEEL_MAX_ROWS, Math.min(WHEEL_MAX_ROWS, delta * WHEEL_ROWS_PER_PX));
-      const next = positionRef.current + rows;
-      positionRef.current = next;
-      setPosition(next);
+      commitPosition(positionRef.current + rows);
     };
     wall.addEventListener("wheel", onWheel, { passive: false });
     return () => wall.removeEventListener("wheel", onWheel);
-  }, []);
+  }, [commitPosition]);
 
   const bringToCenter = useCallback(
     (index: number) => {
@@ -135,9 +141,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
     const dx = event.clientX - drag.lastX;
     drag.lastX = event.clientX;
     drag.moved += Math.abs(dx);
-    const next = positionRef.current - dx / panelWidth;
-    positionRef.current = next;
-    setPosition(next);
+    commitPosition(positionRef.current - dx / panelWidth);
   };
   const endDrag = () => {
     if (dragRef.current && dragRef.current.moved > 6) {
@@ -179,7 +183,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
               const slot = base + index;
               const key = `${base}-${item.id}`;
               const isCenter = slot === Math.round(position);
-              const shattered = hovered === key || tapped === key;
+              const revealed = hovered === key || tapped === key;
               const large = item.photos?.large;
               const small = item.photos?.small;
               return (
@@ -189,7 +193,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                   data-panel="true"
                   data-testid={`wall-panel-${item.id}`}
                   data-center={isCenter}
-                  className={`${styles.panel} ${shattered ? styles.shattered : ""}`}
+                  className={`${styles.panel} ${revealed ? styles.revealed : ""}`}
                   aria-label={item.name}
                   aria-pressed={isCenter}
                   onMouseEnter={() => {
@@ -209,7 +213,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                     setHovered(null);
                   }}
                   onClick={() => {
-                    // Touch: first tap shatters, tap again centers.
+                    // Touch: first tap swaps to the two small pics, tap again centers.
                     if (
                       window.matchMedia("(hover: none)").matches &&
                       tapped !== key
@@ -237,28 +241,15 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                       />
                     </span>
                   ) : null}
-                  {/* On top: the big picture in six seamless tiles.
-                      Hover shatters the tiles apart. */}
-                  {large
-                    ? TILES.map((tile, tileIndex) => (
-                        <span
-                          key={tileIndex}
-                          aria-hidden="true"
-                          className={styles.tile}
-                          style={
-                            {
-                              left: `${tile.x * (100 / 3)}%`,
-                              top: `${tile.y * 50}%`,
-                              backgroundImage: `url(${large})`,
-                              backgroundPosition: `${tile.x * 50}% ${tile.y * 100}%`,
-                              "--dx": `${tile.dx}px`,
-                              "--dy": `${tile.dy}px`,
-                              "--r": `${tile.r}deg`,
-                            } as React.CSSProperties
-                          }
-                        />
-                      ))
-                    : null}
+                  {/* On top: the big picture. Hover simply fades it
+                      out, leaving the two small pics. No shatter. */}
+                  {large ? (
+                    <span
+                      aria-hidden="true"
+                      className={styles.bigPic}
+                      style={{ backgroundImage: `url(${large})` }}
+                    />
+                  ) : null}
                 </button>
               );
             }),
@@ -267,16 +258,17 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
 
         {/* Jar + name axis, shrunk to the far left of the wall. */}
         <div className={styles.axis} data-testid="artist-axis">
-                    {/* Jar sits directly above Kassandra Gandionco's name,
-              following it as the axis rolls. No shadow. */}
+          {/* Jar stays fixed in one spot, directly above where
+              Kassandra Gandionco's name sits at rest. It does not
+              move, shift, or rotate as the names roll. No shadow. */}
           <ArtistJar
-            angle={90 + (position / count) * 360}
+            angle={90}
             reducedMotion={false}
             className={styles.jar}
             style={{
               width: 64,
               height: 64,
-              transform: `translateY(${75 + wrapOffset(2 - position, count) * 21 - 68}px)`,
+              transform: "translateY(28px)",
             }}
           />
           <div className={styles.names}>

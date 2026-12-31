@@ -63,24 +63,19 @@
   background-position: center;
 }
 
-/* Big picture tiles: 3 by 2, each showing its slice of the whole
-   (background-size 300% 200%), together seamless. On hover they
-   shatter apart and fade, revealing the small works below. */
-.tile {
+/* Big picture on top. Hover simply fades it out, leaving the two
+   small pics underneath. No fragment/shatter animation. */
+.bigPic {
   position: absolute;
-  width: calc(100% / 3 + 1px);
-  height: calc(50% + 1px);
-  background-size: 300% 200%;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease;
-  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
 }
 
-.shattered .tile {
-  transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(0.94);
-  opacity: 0.12;
+.revealed .bigPic {
+  opacity: 0;
 }
 
 /* Jar + names, shrunk, far left over the wall. */
@@ -188,12 +183,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile {
-    transition: opacity 0.2s ease;
-  }
-
-  .shattered .tile {
-    transform: none;
-    opacity: 0.08;
+  .bigPic {
+    transition: none;
   }
 }
