@@ -14,6 +14,7 @@
 import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
 import { JASON_HOVER_IMAGES } from "./jason-images";
 import { GRIGORY_HOVER_IMAGES } from "./grigory-images";
+import { ALEXI_HOVER_IMAGES, ALEXI_LARGE_IMAGE } from "./alexi-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -83,6 +84,16 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     photos: {
       large: "/grigory_1.jpg",
       small: GRIGORY_HOVER_IMAGES,
+    },
+  },
+  {
+    id: "alexi-berberian",
+    name: "Alexi Berberian",
+    region: "United States",
+    bio: "Alexi M. Berberian is a visual artist, illustrator, and poet whose work explores memory, heritage, and the stories we hold close to our hearts. Working primarily in watercolor, ink, and mixed media, she draws on art history, literature, and classic visual storytelling to create intimate, timeless pieces that feel like heirlooms. For R3kin, she pairs delicate custom illustrations with original poetry—turning personal moments, memories, and dedications into one-of-a-kind keepsakes meant to be held onto for years.",
+    photos: {
+      large: ALEXI_LARGE_IMAGE,
+      small: ALEXI_HOVER_IMAGES,
     },
   },
 ];
