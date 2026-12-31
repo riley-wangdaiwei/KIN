@@ -15,6 +15,7 @@ import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
 import { JASON_HOVER_IMAGES } from "./jason-images";
 import { GRIGORY_HOVER_IMAGES, GRIGORY_LARGE_IMAGE } from "./grigory-images";
 import { ALEXI_HOVER_IMAGES, ALEXI_LARGE_IMAGE } from "./alexi-images";
+import { HELDER_HOVER_IMAGES, HELDER_LARGE_IMAGE } from "./helder-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -94,6 +95,16 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     photos: {
       large: ALEXI_LARGE_IMAGE,
       small: ALEXI_HOVER_IMAGES,
+    },
+  },
+  {
+    id: "helder-ribeiro",
+    name: "Helder Ribeiro",
+    region: "Brazil",
+    bio: "Brazilian concept artist and illustrator with over 10 years of freelance experience creating characters, creatures, and worlds, in dark fantasy and adventure with humor. For R3kin, he makes personalized illustrated stories from people's memories.",
+    photos: {
+      large: HELDER_LARGE_IMAGE,
+      small: HELDER_HOVER_IMAGES,
     },
   },
 ];

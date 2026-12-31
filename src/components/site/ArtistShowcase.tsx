@@ -234,9 +234,11 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                       className={`${styles.smallMosaic} ${
                         small.length === 4
                           ? styles.smallGrid4
-                          : small.length > 2
-                            ? styles.smallGrid
-                            : ""
+                          : small.length === 3
+                            ? styles.smallGrid3
+                            : small.length > 2
+                              ? styles.smallGrid
+                              : ""
                       }`}
                       aria-hidden="true"
                     >
