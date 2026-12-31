@@ -40,11 +40,13 @@ const chapters: {
     steps: [
       {
         introduction:
-          "Riley and Eika love making gifts. Riley built her mom's childhood house out of cardboard. Eika made short films for her friends. Riley turned their chat history into a poster. Eika asked a perfume artist to make a scent.",
+          "Ever spent three hours looking for a gift, only to end up buying a candle?",
         body: [
-          "Then we saw the problem. Most people never get to work with a real artist. Gift ideas come at the last minute. Shopping is just algorithms.",
-          "So we built this. Keep a canvas for the people you love. Share ideas with other gifters. Make something with a real artist, at a fair price.",
-          "We document every step, because the process is part of the gift. In a world of AI, giving should stay human.",
+          "We have. And we have nothing against candles. But sometimes your best friend deserves something a little weirder.",
+          "Riley and Eika love making gifts. Riley once recreated her mom's childhood home out of cardboard. Eika made short films for her friends. The thing is, even we got stuck though. How do you get that oddly specific image in your head to become an actual, hold-it-in-your-hands gift?",
+          "So we built R3kin. Think of it as a canvas for the people you love. What color is your best friend? What movie do they remind you of? What would their childhood smell like?",
+          "Collect these little impressions, swap ideas with fellow gifters, and work with an artist to turn them into something entirely their own. At a fair price, with the story of its making included. Because the story behind a gift is part of the gift.",
+          "A little heat. A lot of heart.",
         ],
       },
     ],
@@ -89,7 +91,7 @@ const chapters: {
             description: "How the artist turned what you shared about the recipient into this gift.",
           },
         ],
-        conclusion: "When it's ready, you send them a private link. Get a card free with a purchase at a partner store. Free for Emory, Sciences Po, and Kingston School of Art students. Save $5. Or we mail one for $5.",
+        conclusion: "When it's ready, you send them a private link. Free with a partner-store purchase, and free for Emory, Sciences Po, and Kingston School of Art students. Or we will mail you one for $5.",
       },
     ],
   },
@@ -105,7 +107,7 @@ const chapters: {
       {
         body: [
           "Think of it as collaborating with artists to shape your own identity: not just a personal style, but artists you keep coming back to.",
-          "Keep collaborating and earn tokens — a way to stay engaged with the artists you love.",
+          "Keep collaborating and earn tokens. A way to stay engaged with the artists you love.",
         ],
       },
     ],

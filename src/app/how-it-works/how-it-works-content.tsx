@@ -24,32 +24,34 @@ const footerLinks = [
 const steps = [
   {
     number: "01",
-    title: "Connect with an artist",
+    title: "Collect little impressions",
     details: [
-      "Pick an artist template, or tell us who the gift is for",
-      "We connect you with an artist who fits them",
-      "You talk to the artist directly",
+      "Think of it as a canvas for the people you love",
+      "What color is your best friend? What movie do they remind you of?",
+      "What would their childhood smell like?",
     ],
   },
   {
     number: "02",
-    title: "Curate",
+    title: "Swap ideas, meet an artist",
     details: [
-      "You share the stories only you know about them",
-      "You and the artist shape those stories into a gift direction",
-      "You choose what the gift becomes",
+      "Swap ideas with fellow gifters",
+      "Pick an artist template, or tell us who the gift is for",
+      "We connect you with an artist who fits them. You talk to the artist directly",
     ],
   },
   {
     number: "03",
-    title: "A digital package",
+    title: "Make it entirely their own",
     details: [
+      "Work with an artist to turn those impressions into something entirely their own, at a fair price",
       "A designed digital publication gathers selected memories as the hero gift",
       "Books, flowers, and treats from partner stores can be fillings",
-      "Get a card free with a purchase at a partner store. Free for Emory, Sciences Po, and Kingston School of Art students. Save $5. Or we mail one for $5.",
+      "Free with a partner-store purchase, and free for Emory, Sciences Po, and Kingston School of Art students. Or we will mail you one for $5.",
       "It can include selected memories, photos, and artwork you have permission to share",
       "Your personal message becomes a dedication, and the README explains the private link and keepsake PDF",
-      "The artist’s process note explains their choices, and you send your friend the private link",
+      "The story of its making is included. The artist’s process note explains their choices, and you send your friend the private link",
+      "Because the story behind a gift is part of the gift",
     ],
   },
   {
