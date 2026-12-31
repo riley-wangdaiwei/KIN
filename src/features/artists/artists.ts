@@ -13,6 +13,7 @@
 
 import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
 import { JASON_HOVER_IMAGES } from "./jason-images";
+import { GRIGORY_HOVER_IMAGES } from "./grigory-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -78,9 +79,10 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     name: "Grigory Panfilov",
     region: "Serbia",
     line: "Crazy Dad Grisha",
+    bio: "Character design and illustration from Serbia, creator of Crazy Dad Grisha.",
     photos: {
       large: "/grigory_1.jpg",
-      small: ["/grigory_2.jpg", "/grigory_3.jpg"],
+      small: GRIGORY_HOVER_IMAGES,
     },
   },
 ];
