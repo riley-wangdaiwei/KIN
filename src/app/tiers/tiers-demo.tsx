@@ -56,6 +56,12 @@ const FILLINGS = [
   { id: "treats", name: "Treats", from: "Partner shop", price: 12, image: "/gift_conversation.jpg" },
 ];
 
+const CARD_TYPES = [
+  { id: "folded", name: "Folded card", note: "Opens like a greeting card.", front: "/cards/card-folded.svg", back: "" },
+  { id: "seed", name: "Seed card", note: "Plant this card. It grows.", front: "/cards/card-seed-front.svg", back: "/cards/card-seed-back.svg" },
+  { id: "regular", name: "Regular card", note: "The classic purple card.", front: "/cards/card-regular-front.svg", back: "/cards/card-regular-back.svg" },
+];
+
 const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
 
 const COLORS = ["#6a4fc6", "#c64f6a", "#4f8ac6", "#4fc68a", "#c6a44f"];
@@ -69,6 +75,7 @@ export default function TiersDemo() {
   const [color, setColor] = useState(COLORS[0]);
   const [fillings, setFillings] = useState<string[]>([]);
   const [cardMode, setCardMode] = useState<"none" | "mail" | "store">("none");
+  const [cardType, setCardType] = useState("regular");
   const [occasion, setOccasion] = useState("Birthday");
   const [style, setStyle] = useState("Warm and funny");
   const [calls, setCalls] = useState(1);
@@ -136,7 +143,7 @@ export default function TiersDemo() {
       items.push({ name: `${f.name}. ${f.from}${suffix}`, amount: cents(f.price), quantity: 1 });
     }
     if (cardMode === "mail") {
-      items.push({ name: `Card by mail${suffix}`, amount: cents(5), quantity: 1 });
+      items.push({ name: `${CARD_TYPES.find((c) => c.id === cardType)?.name ?? "Card"} by mail${suffix}`, amount: cents(5), quantity: 1 });
     }
 
     setPaying(true);
@@ -464,9 +471,25 @@ export default function TiersDemo() {
           Back
         </button>
         <p className={styles.stepLabel}>Card</p>
+        <div className={styles.grid}>
+          {CARD_TYPES.map((c) => (
+            <button key={c.id} type="button" className={cardType === c.id && cardMode !== "none" ? styles.cardPicked : styles.card} onClick={() => { setCardType(c.id); if (cardMode === "none") setCardMode("mail"); }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.front} alt={c.name} className={styles.cardTypeImage} />
+              {c.back && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={c.back} alt="" className={styles.cardTypeBack} />
+              )}
+              <span className={styles.cardMeta}>
+                <span>{c.name}<span className={styles.example}>{c.note}</span></span>
+                <span className={styles.price}>+$5</span>
+              </span>
+            </button>
+          ))}
+        </div>
         <div className={styles.list}>
           <button type="button" className={cardMode === "mail" ? styles.rowPicked : styles.row} onClick={() => setCardMode("mail")}>
-            <span>Mail me a card</span>
+            <span>Mail me this card</span>
             <span>+$5</span>
           </button>
           <button type="button" className={cardMode === "store" ? styles.rowPicked : styles.row} onClick={() => setCardMode("store")}>
@@ -502,8 +525,8 @@ export default function TiersDemo() {
         {FILLINGS.filter((f) => fillings.includes(f.id)).map((f) => (
           <p key={f.id} className={styles.line}>{f.name}. {f.from}. ${f.price}</p>
         ))}
-        {cardMode === "mail" && <p className={styles.line}>Card by mail. $5</p>}
-        {cardMode === "store" && <p className={styles.line}>Card free with a purchase at a partner store, or free for Emory, Sciences Po, and Kingston School of Art students. Save $5.</p>}
+        {cardMode === "mail" && <p className={styles.line}>{CARD_TYPES.find((c) => c.id === cardType)?.name} by mail. $5</p>}
+        {cardMode === "store" && <p className={styles.line}>{CARD_TYPES.find((c) => c.id === cardType)?.name} free with a purchase at a partner store, or free for Emory, Sciences Po, and Kingston School of Art students. Save $5.</p>}
         {!bundle && tier === "form" && (
           <p className={styles.line}>Form. {occasion}. {style}.</p>
         )}
