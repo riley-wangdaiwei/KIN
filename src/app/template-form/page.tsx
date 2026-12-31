@@ -46,7 +46,7 @@ const fields = [
     label: "What can the customer tweak?",
     type: "textarea",
     placeholder:
-      "Names, colors, photos, text, dates... Tell us which parts change per customer and which stay fixed.",
+      "Colors, patterns, swappable characters, names, photos, text. Which parts change per customer, and which stay fixed?",
   },
   {
     key: "materials",
@@ -139,6 +139,12 @@ export default function TemplateFormPage() {
         <p className={styles.intro}>
           This is where template ideas and materials come in. Rough is fine.
           A few sentences and a link to your examples beat a polished pitch.
+        </p>
+        <p className={styles.intro}>
+          One principle: our simplest tier has to be makeable right away by
+          tweaking simple things. So design the variations in. Different
+          colors, different patterns, a few swappable characters. The
+          customer picks, we assemble, it ships. No new drawing per order.
         </p>
         <form className={styles.form} onSubmit={submit}>
           {fields.map((field) => (
