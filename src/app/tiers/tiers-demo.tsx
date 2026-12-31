@@ -9,7 +9,7 @@ type TierId = "template" | "form" | "commission";
 const TEMPLATES = [
   {
     id: "world",
-    image: "/rhema_1.png",
+    image: "/shop-world.svg",
     name: "Interactive world. Jack and Jill",
     price: 15,
     example: "Mia and Leo walk their street. Tap the bakery, their first date pops up.",
@@ -37,7 +37,7 @@ const TEMPLATES = [
   },
   {
     id: "poetry",
-    image: "/claudia_1.jpg",
+    image: "/shop-poetry.svg",
     name: "Build your own poetry",
     price: 8,
     example: "Pick lines. Stack them. A poem for Sam.",

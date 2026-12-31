@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TiersPage() {
   return (
-    <EditorialPage eyebrow="" title="Find the gift we made just for you" intro="" homepageChrome>
+    <EditorialPage eyebrow="" title="" intro="" homepageChrome>
       <TiersDemo />
     </EditorialPage>
   );
