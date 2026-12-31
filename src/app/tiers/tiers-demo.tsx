@@ -428,7 +428,7 @@ export default function TiersDemo() {
   if (step === "fillings") {
     return (
       <section className={styles.panel}>
-        <button type="button" className={styles.back} onClick={() => setStep("card")}>
+        <button type="button" className={styles.back} onClick={() => setStep(bundle ? "bundle" : "tiers")}>
           Back
         </button>
         <p className={styles.stepLabel}>Fillings</p>
@@ -517,7 +517,7 @@ export default function TiersDemo() {
   if (step === "review") {
     return (
       <section className={styles.panel}>
-        <button type="button" className={styles.back} onClick={() => setStep(bundle ? "bundle" : "tiers")}>
+        <button type="button" className={styles.back} onClick={() => setStep("card")}>
           Back
         </button>
         <p className={styles.stepLabel}>Checkout</p>
