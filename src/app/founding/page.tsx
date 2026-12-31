@@ -13,34 +13,48 @@ const leaderboard = [
 
 function FoundingContent() {
   const params = useSearchParams();
-  const paid = params.get("paid") === "1";
+  const ref = params.get("ref") || "";
+  const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
+  const [joined, setJoined] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
 
-  async function reserve() {
+  const inviteLink =
+    "https://www.r3kin.info/founding?ref=" + encodeURIComponent(email.trim());
+
+  async function joinList() {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Enter a valid email and try again.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/checkout", {
+      const res = await fetch("/api/founding-list", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          returnPath: "/founding",
-          items: [
-            { name: "R3kin founding cohort reserve", amount: 500, quantity: 1 },
-          ],
-        }),
+        body: JSON.stringify({ email: email.trim(), ref }),
       });
       const data = await res.json();
-      if (!res.ok || !data.url) {
-        setError(data.error || "Payment could not start. Try again.");
+      if (!res.ok) {
+        setError(data.error || "That could not be saved. Try again.");
         setBusy(false);
         return;
       }
-      window.location.href = data.url;
+      setJoined(true);
     } catch {
-      setError("Payment could not start. Try again.");
-      setBusy(false);
+      setError("That could not be saved. Try again.");
+    }
+    setBusy(false);
+  }
+
+  async function copyInvite() {
+    try {
+      await navigator.clipboard.writeText(inviteLink);
+      setCopied(true);
+    } catch {
+      setCopied(false);
     }
   }
 
@@ -51,36 +65,59 @@ function FoundingContent() {
       intro="Templates are coming. Reserve your spot now."
       homepageChrome
     >
-      {paid && (
-        <section className={styles.panel}>
-          <p className={styles.big}>You are in. Payment received.</p>
-          <p className={styles.line}>
-            Your $5 becomes $15 credit when templates open. We will be in
-            touch.
-          </p>
-        </section>
-      )}
-
       <section className={styles.panel}>
-        <p className={styles.big}>$5 today. $15 credit later.</p>
+        <p className={styles.big}>Join the email list.</p>
         <p className={styles.line}>Limited to 50 people.</p>
-        <button
-          type="button"
-          className={styles.bigButton}
-          onClick={reserve}
-          disabled={busy}
-        >
-          {busy ? "Opening checkout..." : "Reserve for $5"}
-        </button>
+        {!joined ? (
+          <>
+            <label className={styles.field}>
+              Email
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") joinList();
+                }}
+                placeholder="you@example.com"
+                autoComplete="email"
+              />
+            </label>
+            <button
+              type="button"
+              className={styles.bigButton}
+              onClick={joinList}
+              disabled={busy}
+            >
+              {busy ? "Adding..." : "Add me to the list"}
+            </button>
+          </>
+        ) : (
+          <>
+            <p className={styles.big}>You are in.</p>
+            <p className={styles.line}>
+              Invite friends to the list with your link. Top three inviters
+              win vouchers.
+            </p>
+            <p className={styles.line}>{inviteLink}</p>
+            <button
+              type="button"
+              className={styles.bigButton}
+              onClick={copyInvite}
+            >
+              {copied ? "Copied" : "Copy invite link"}
+            </button>
+          </>
+        )}
         {error && <p className={styles.line}>{error}</p>}
       </section>
 
       <section className={styles.panel}>
         <h2 className={styles.stepLabel}>How it works</h2>
         <ol className={styles.steps}>
-          <li>1. Reserve for $5</li>
+          <li>1. Add your email to the list</li>
           <li>2. Invite friends with your link</li>
-          <li>3. Templates open. Your $5 is $15 credit</li>
+          <li>3. Templates open. You are first in</li>
         </ol>
       </section>
 
