@@ -77,18 +77,43 @@ const fields = [
 
 export default function TemplateFormPage() {
   const [values, setValues] = useState<Record<string, string>>({});
+  const [images, setImages] = useState<File[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
   );
+
+  function pickImages(event: React.ChangeEvent<HTMLInputElement>) {
+    const picked = Array.from(event.target.files ?? [])
+      .filter((f) => f.type.startsWith("image/") && f.size <= 4 * 1024 * 1024)
+      .slice(0, 5);
+    setImages(picked);
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setState("sending");
     try {
+      const attachments = await Promise.all(
+        images.map(
+          (file) =>
+            new Promise<{ filename: string; content: string }>(
+              (resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () =>
+                  resolve({
+                    filename: file.name,
+                    content: String(reader.result).split(",")[1] ?? "",
+                  });
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+              },
+            ),
+        ),
+      );
       const response = await fetch("/api/template-form", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, attachments }),
       });
       setState(response.ok ? "done" : "error");
     } catch {
@@ -157,6 +182,20 @@ export default function TemplateFormPage() {
               )}
             </label>
           ))}
+          <label className={styles.label}>
+            <span>Upload images (up to 5, 4MB each)</span>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={pickImages}
+            />
+            {images.length > 0 && (
+              <span className={styles.intro}>
+                {images.map((f) => f.name).join(", ")}
+              </span>
+            )}
+          </label>
           <button type="submit" disabled={state === "sending"}>
             {state === "sending" ? "Sending..." : "Send"}
           </button>
