@@ -13,7 +13,7 @@
 
 import { KASSANDRA_HOVER_IMAGES } from "./kassandra-images";
 import { JASON_HOVER_IMAGES } from "./jason-images";
-import { GRIGORY_HOVER_IMAGES } from "./grigory-images";
+import { GRIGORY_HOVER_IMAGES, GRIGORY_LARGE_IMAGE } from "./grigory-images";
 import { ALEXI_HOVER_IMAGES, ALEXI_LARGE_IMAGE } from "./alexi-images";
 
 export type ArtistPhotos = {
@@ -82,7 +82,7 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     line: "Crazy Dad Grisha",
     bio: "Character design and illustration from Serbia, creator of Crazy Dad Grisha.",
     photos: {
-      large: "/grigory_1.jpg",
+      large: GRIGORY_LARGE_IMAGE,
       small: GRIGORY_HOVER_IMAGES,
     },
   },
