@@ -46,6 +46,7 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     name: "Claudia Zonta",
     region: "Italy",
     line: "@jeanneclart",
+    bio: "Claudia Zonta (@jeanneclart) is a freelance graphic designer and illustrator based in Italy. With a background in publishing and printmaking, her work bridges editorial illustration, web design, and visual communication. Her illustrations have appeared in publications such as The New York Times, Baltimore, Domani Editoriale and De Morgen. Alongside her editorial work, she designs for brands and a communications agency serving hospitality venues—including pubs, bars, and restaurants—as well as supermarket chains and other clients. For R3kin, I specialize in portraits, flyers, and small animations.",
     photos: {
       large: "/claudia_1.jpg",
       small: ["/claudia_2.jpg", "/claudia_3.jpg"],
