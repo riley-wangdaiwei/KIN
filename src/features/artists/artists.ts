@@ -93,7 +93,7 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     id: "alexi-berberian",
     name: "Alexi Berberian",
     region: "United States",
-    bio: "Alexi M. Berberian is a visual artist, illustrator, and poet whose work explores memory, heritage, and the stories we hold close to our hearts. Working primarily in watercolor, ink, and mixed media, she draws on art history, literature, and classic visual storytelling to create intimate, timeless pieces that feel like heirlooms. For R3kin, she pairs delicate custom illustrations with original poetry—turning personal moments, memories, and dedications into one-of-a-kind keepsakes meant to be held onto for years.",
+    bio: "Alexi M. Berberian is a visual artist, illustrator, and poet whose work explores memory, heritage, and the stories we hold close to our hearts. Working primarily in watercolor, ink, and mixed media, she draws on art history, literature, and classic visual storytelling to create intimate, timeless pieces that feel like heirlooms. For R3kin, I pair delicate custom illustrations with original poetry—turning personal moments, memories, and dedications into one-of-a-kind keepsakes meant to be held onto for years.",
     photos: {
       large: ALEXI_LARGE_IMAGE,
       small: ALEXI_HOVER_IMAGES,
@@ -103,7 +103,7 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     id: "helder-ribeiro",
     name: "Helder Ribeiro",
     region: "Brazil",
-    bio: "Brazilian concept artist and illustrator with over 10 years of freelance experience creating characters, creatures, and worlds, in dark fantasy and adventure with humor. For R3kin, he makes personalized illustrated stories from people's memories.",
+    bio: "Brazilian concept artist and illustrator with over 10 years of freelance experience creating characters, creatures, and worlds, in dark fantasy and adventure with humor. For R3kin, I make personalized illustrated stories from people's memories.",
     photos: {
       large: HELDER_LARGE_IMAGE,
       small: HELDER_HOVER_IMAGES,
@@ -123,7 +123,7 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     id: "joan-zander-millard",
     name: "Joan Zander Millard",
     region: "Wisconsin",
-    bio: "I'm Joan, a freelance illustrator and artist based in Wisconsin with over 20 years of experience creating traditional and digital artwork. I specialize in realistic and semi-realistic illustrations, with a particular love for animals, nature, and detailed scenes. I enjoy working with people to turn their ideas, memories, and special moments into unique pieces of artwork. Whether it's a beloved pet, a favorite place, or a meaningful memory, I put care and attention into every detail to create something personal and lasting. I believe the best artwork tells a story, and I love helping people bring those stories to life through art. For R3kin, she specializes in personalized animal and pet portraits and memory scenes.",
+    bio: "I'm Joan, a freelance illustrator and artist based in Wisconsin with over 20 years of experience creating traditional and digital artwork. I specialize in realistic and semi-realistic illustrations, with a particular love for animals, nature, and detailed scenes. I enjoy working with people to turn their ideas, memories, and special moments into unique pieces of artwork. Whether it's a beloved pet, a favorite place, or a meaningful memory, I put care and attention into every detail to create something personal and lasting. I believe the best artwork tells a story, and I love helping people bring those stories to life through art. For R3kin, I specialize in personalized animal and pet portraits and memory scenes.",
     photos: {
       large: JOAN_LARGE_IMAGE,
       small: JOAN_HOVER_IMAGES,
