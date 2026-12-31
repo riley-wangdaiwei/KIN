@@ -16,6 +16,7 @@ import { JASON_HOVER_IMAGES } from "./jason-images";
 import { GRIGORY_HOVER_IMAGES, GRIGORY_LARGE_IMAGE } from "./grigory-images";
 import { ALEXI_HOVER_IMAGES, ALEXI_LARGE_IMAGE } from "./alexi-images";
 import { HELDER_HOVER_IMAGES, HELDER_LARGE_IMAGE } from "./helder-images";
+import { IZABELA_HOVER_IMAGES, IZABELA_LARGE_IMAGE } from "./izabela-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -105,6 +106,16 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     photos: {
       large: HELDER_LARGE_IMAGE,
       small: HELDER_HOVER_IMAGES,
+    },
+  },
+  {
+    id: "izabela-ciesinska",
+    name: "Izabela Ciesinska",
+    region: "Poland",
+    bio: "My name is Izabela, and I’m a children’s author and illustrator based in Poland. I grew up surrounded by European fairy tales and traditional animation, which first inspired my love of illustration and shaped my artistic style. I’ve illustrated over 100 children’s books, and I’m also the author and illustrator of the Easter picture book The Little Donkey and God’s Big Plan. In my spare time, I enjoy photography, reading great books, taking (very) long walks, and watching cute animal videos on YouTube.",
+    photos: {
+      large: IZABELA_LARGE_IMAGE,
+      small: IZABELA_HOVER_IMAGES,
     },
   },
 ];
