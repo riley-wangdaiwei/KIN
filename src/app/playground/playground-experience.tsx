@@ -145,18 +145,11 @@ export default function PlaygroundExperience() {
   const orbitRef = useRef<HTMLDivElement>(null);
   const endingRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const [activeChapter, setActiveChapter] = useState(-1);
-  const [showEnding, setShowEnding] = useState(false);
   const [vaseVisible, setVaseVisible] = useState(true);
   const [chapter2Reveal, setChapter2Reveal] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [returningVisitor, setReturningVisitor] = useState(false);
 
   useEffect(() => {
-    // Browser storage is only available after mount; this initializes the hydrated UI.
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setReturningVisitor(storage.getHomepageSeen());
-    /* eslint-enable react-hooks/set-state-in-effect */
     storage.saveHomepageSeen(true);
   }, []);
 
@@ -181,24 +174,6 @@ export default function PlaygroundExperience() {
       // The fixed vase only shows while the experience section is on screen.
       setVaseVisible(rect.bottom > 0 && rect.top < window.innerHeight);
 
-      // Scroll-spy: the chapter (or ending) the viewport center is inside.
-      const center = window.innerHeight / 2;
-      let nextChapter = -1;
-      chapterRefs.current.forEach((section, index) => {
-        if (!section) return;
-        const sectionRect = section.getBoundingClientRect();
-        if (sectionRect.top <= center && center <= sectionRect.bottom) {
-          nextChapter = index;
-        }
-      });
-      setActiveChapter(nextChapter);
-
-      const endingRect = endingRef.current?.getBoundingClientRect();
-      setShowEnding(
-        endingRect
-          ? endingRect.top <= center && center <= endingRect.bottom
-          : false,
-      );
 
       // Package orbit: the jars emerge one by one as the orbit screen
       // slides into place below the chapter text, so all four are out once
@@ -392,7 +367,7 @@ export default function PlaygroundExperience() {
       ))}
 
       <nav
-        className={`${styles.sideNav} ${activeChapter >= 1 || showEnding ? styles.visible : styles.hidden}`}
+        className={`${styles.sideNav} ${styles.visible}`}
         aria-label="Explore R3kin"
       >
         <HoverRingMenu
@@ -401,14 +376,12 @@ export default function PlaygroundExperience() {
           label="artists and partners"
           menuSide="left"
         />
-        {(returningVisitor || activeChapter >= 2 || showEnding) && (
-          <HoverRingMenu
-            href="/profile"
-            items={identityExamples}
-            label="A Gifting Identity"
-            menuSide="left"
-          />
-        )}
+        <HoverRingMenu
+          href="/profile"
+          items={identityExamples}
+          label="A Gifting Identity"
+          menuSide="left"
+        />
       </nav>
 
       <div className={styles.endingSection} ref={endingRef}>
