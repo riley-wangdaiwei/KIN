@@ -13,7 +13,9 @@ import styles from "./artist-showcase.module.css";
 // left of the wall and may cover the left picture. Hovering a big
 // picture shatters it into fragments, revealing that artist's
 // smaller works underneath, still seamless. Hover pauses the slide.
-const PANELS_PER_SECOND = 0.045; // one panel roughly every 22 seconds
+const WHEEL_ROWS_PER_PX = 0.008;
+const WHEEL_MAX_ROWS = 2;
+const INITIAL_INDEX = 1; // rests on Rhema, like the original axis
 const TILES = [
   { x: 0, y: 0, dx: -14, dy: -10, r: -2.4 },
   { x: 1, y: 0, dx: 4, dy: -16, r: 1.8 },
@@ -32,11 +34,11 @@ function wrapOffset(value: number, count: number): number {
 export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
   const count = items.length;
   // Position in panels (float). 0 centers the first artist.
-  const [position, setPosition] = useState(0);
+  const [position, setPosition] = useState(INITIAL_INDEX);
   const [panelWidth, setPanelWidth] = useState(480);
   const [hovered, setHovered] = useState<string | null>(null);
   const [tapped, setTapped] = useState<string | null>(null);
-  const positionRef = useRef(0);
+  const positionRef = useRef(INITIAL_INDEX);
   const pausedRef = useRef(false);
   const tweenRef = useRef<{ from: number; to: number; start: number } | null>(
     null,
@@ -69,8 +71,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
+      last = now; void last;
       const tween = tweenRef.current;
       if (tween) {
         const t = Math.min(1, (now - tween.start) / 650);
@@ -79,15 +80,29 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
         positionRef.current = next;
         setPosition(next);
         if (t >= 1) tweenRef.current = null;
-      } else if (!pausedRef.current && !dragRef.current) {
-        const next = positionRef.current + PANELS_PER_SECOND * dt;
-        positionRef.current = next;
-        setPosition(next);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
+  }, []);
+
+
+  // Original axis behavior: mouse wheel rolls it by hand, manual only.
+  useEffect(() => {
+    const wall = wallRef.current;
+    if (!wall) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      tweenRef.current = null;
+      const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+      const rows = Math.max(-WHEEL_MAX_ROWS, Math.min(WHEEL_MAX_ROWS, delta * WHEEL_ROWS_PER_PX));
+      const next = positionRef.current + rows;
+      positionRef.current = next;
+      setPosition(next);
+    };
+    wall.addEventListener("wheel", onWheel, { passive: false });
+    return () => wall.removeEventListener("wheel", onWheel);
   }, []);
 
   const bringToCenter = useCallback(
@@ -156,7 +171,7 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
         <div
           className={styles.track}
           style={{
-            transform: `translateX(calc(50% - ${panelWidth / 2}px + ${trackX}px))`,
+            transform: `translateX(calc(50vw - ${panelWidth / 2 + count * panelWidth}px + ${trackX}px))`,
           }}
         >
           {copies.flatMap((base) =>
@@ -252,11 +267,17 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
 
         {/* Jar + name axis, shrunk to the far left of the wall. */}
         <div className={styles.axis} data-testid="artist-axis">
+                    {/* Jar sits directly above Kassandra Gandionco's name,
+              following it as the axis rolls. No shadow. */}
           <ArtistJar
             angle={90 + (position / count) * 360}
             reducedMotion={false}
             className={styles.jar}
-            style={{ width: 76, height: 76 }}
+            style={{
+              width: 64,
+              height: 64,
+              transform: `translateY(${75 + wrapOffset(2 - position, count) * 21 - 68}px)`,
+            }}
           />
           <div className={styles.names}>
             {items.map((item, index) => {
