@@ -247,6 +247,17 @@
   transform: translate(calc(0px - var(--orbit-radius)), 0) scale(0.2);
   transition-delay: 420ms;
 }
+.orbitItem5 {
+  top: calc(var(--orbit-center-y) + var(--orbit-radius) * 0.72);
+  right: calc(100% - var(--orbit-center-x) + var(--orbit-radius) * 0.72);
+  grid-template-columns: minmax(0, 1fr) var(--orbit-jar-size);
+  width: min(26vw, 22rem);
+  transform: translate(18vw, -12vh) scale(0.2);
+  transition-delay: 560ms;
+}
+.orbitItem5 .orbitCopy { order: 1; }
+.orbitItem5 .orbitJar { order: 2; transform: scale(1.02); }
+.orbitItem5 .orbitCopy { transition-delay: 820ms, 820ms; }
 .orbitItemVisible {
   opacity: 1;
   transform: translate(0, 0) scale(1);
@@ -405,6 +416,13 @@
     top: calc(var(--orbit-center-y) - var(--orbit-radius) - var(--orbit-jar-size) / 2);
     left: calc(var(--orbit-center-x) + var(--orbit-radius) - var(--orbit-jar-size) / 2);
     width: 32vw;
+  }
+  .orbitItem5 {
+    top: calc(var(--orbit-center-y) + var(--orbit-radius) - var(--orbit-jar-size) / 2);
+    right: auto;
+    left: 2vw;
+    width: 32vw;
+    grid-template-columns: minmax(0, 1fr) var(--orbit-jar-size);
   }
   .orbitCopy h3 { font-size: 0.72rem; }
   .orbitCopy p { font-size: 0.62rem; line-height: 1.1; }

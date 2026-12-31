@@ -90,6 +90,10 @@ const chapters: {
             label: "Artist's process note",
             description: "How the artist turned what you shared about the recipient into this gift.",
           },
+          {
+            label: "Final delivery",
+            description: "What's in the gift package: your gift website, the artist's process note, and a README guide. Add fillings or a card and they come with it. We will mail you a card for $5.",
+          },
         ],
         conclusion: "When it's ready, you send them a private link. We will mail you one for $5.",
       },
@@ -126,6 +130,7 @@ const packageImages = [
   "/jars/jar_fillings.png",
   "/jars/jar_readme.png",
   "/jars/jar_processnote.png",
+  "/jars/jar_readme.png",
 ];
 
 // The chapter-2 package step drives the orbit of jars around the fixed vase.
