@@ -17,6 +17,7 @@ import { GRIGORY_HOVER_IMAGES, GRIGORY_LARGE_IMAGE } from "./grigory-images";
 import { ALEXI_HOVER_IMAGES, ALEXI_LARGE_IMAGE } from "./alexi-images";
 import { HELDER_HOVER_IMAGES, HELDER_LARGE_IMAGE } from "./helder-images";
 import { IZABELA_HOVER_IMAGES, IZABELA_LARGE_IMAGE } from "./izabela-images";
+import { JOAN_HOVER_IMAGES, JOAN_LARGE_IMAGE } from "./joan-images";
 
 export type ArtistPhotos = {
   large: string;
@@ -116,6 +117,16 @@ export const FEATURED_ARTISTS: ArtistEntry[] = [
     photos: {
       large: IZABELA_LARGE_IMAGE,
       small: IZABELA_HOVER_IMAGES,
+    },
+  },
+  {
+    id: "joan-zander-millard",
+    name: "Joan Zander Millard",
+    region: "Wisconsin",
+    bio: "I'm Joan, a freelance illustrator and artist based in Wisconsin with over 20 years of experience creating traditional and digital artwork. I specialize in realistic and semi-realistic illustrations, with a particular love for animals, nature, and detailed scenes. I enjoy working with people to turn their ideas, memories, and special moments into unique pieces of artwork. Whether it's a beloved pet, a favorite place, or a meaningful memory, I put care and attention into every detail to create something personal and lasting. I believe the best artwork tells a story, and I love helping people bring those stories to life through art. For R3kin, she specializes in personalized animal and pet portraits and memory scenes.",
+    photos: {
+      large: JOAN_LARGE_IMAGE,
+      small: JOAN_HOVER_IMAGES,
     },
   },
 ];

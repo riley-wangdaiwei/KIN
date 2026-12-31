@@ -184,6 +184,27 @@
   background-color: #fbeee3;
 }
 
+/* Joan: three wide works stacked at unequal heights; the dog
+   book spread and lacrosse triptych shown whole (contain). */
+.smallGridJoan > .smallHalf:nth-child(1) {
+  grid-column: 1 / 12;
+  grid-row: 1 / 8;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #fff;
+}
+.smallGridJoan > .smallHalf:nth-child(2) {
+  grid-column: 1 / 12;
+  grid-row: 8 / 15;
+}
+.smallGridJoan > .smallHalf:nth-child(3) {
+  grid-column: 1 / 12;
+  grid-row: 15 / 21;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #e63312;
+}
+
 .smallHalf {
   flex: 1;
   min-height: 0;
