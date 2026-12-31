@@ -58,7 +58,7 @@ const chapters: {
     steps: [
       {
         body: [
-          "Pick an artist template and make it yours. Or tell us who the gift is for, and we match you with an artist who fits them.",
+          "Pick an artist template and make it yours. Every template is designed by an artist, together with us. Or tell us who the gift is for, and we match you with an artist who fits them.",
         ],
       },
       {
@@ -76,7 +76,7 @@ const chapters: {
         rows: [
           {
             label: "Hero gift",
-            description: "Pick a template made by an artist, like a poem, photo album, or small game. Tweak it, or commission more.",
+            description: "Pick a template, tweak it, and we make your gift directly from it. Like a poem, photo album, or small game. Or commission more.",
           },
           {
             label: "Fillings",
