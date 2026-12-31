@@ -9,30 +9,35 @@ type TierId = "template" | "form" | "commission";
 const TEMPLATES = [
   {
     id: "world",
+    image: "/rhema_1.png",
     name: "Interactive world. Jack and Jill",
     price: 15,
     example: "Mia and Leo walk their street. Tap the bakery, their first date pops up.",
   },
   {
     id: "calendar",
+    image: "/gift_beginning.jpg",
     name: "Calendar",
     price: 5,
     example: "June opens with your photo. The 14th says: one year.",
   },
   {
     id: "album",
+    image: "/gift_photos.jpg",
     name: "Photo album",
     price: 10,
     example: "Page one, the beach. Page two, her laugh. Flip.",
   },
   {
     id: "map",
+    image: "/gift_cities.jpg",
     name: "Map",
     price: 10,
     example: "Pins on Lisbon, Kyoto, home. Each pin holds a photo.",
   },
   {
     id: "poetry",
+    image: "/claudia_1.jpg",
     name: "Build your own poetry",
     price: 8,
     example: "Pick lines. Stack them. A poem for Sam.",
@@ -46,9 +51,9 @@ const POEMS = [
 ];
 
 const FILLINGS = [
-  { id: "book", name: "A book", from: "Partner bookstore", price: 18 },
-  { id: "flowers", name: "Flowers", from: "Partner florist", price: 25 },
-  { id: "treats", name: "Treats", from: "Partner shop", price: 12 },
+  { id: "book", name: "A book", from: "Partner bookstore", price: 18, image: "/gift_fillings.jpg" },
+  { id: "flowers", name: "Flowers", from: "Partner florist", price: 25, image: "/gift_curiosity.jpg" },
+  { id: "treats", name: "Treats", from: "Partner shop", price: 12, image: "/gift_conversation.jpg" },
 ];
 
 const WORLD_STYLES = ["Watercolor", "Pixel", "Clay"];
@@ -165,29 +170,34 @@ export default function TiersDemo() {
   if (step === "pick") {
     return (
       <section className={styles.panel}>
-        <p className={styles.stepLabel}>Step 1. Pick a template</p>
-        <div className={styles.list}>
+        <div className={styles.grid}>
           {TEMPLATES.map((t) => (
-            <button key={t.id} type="button" className={styles.row} onClick={() => openTemplate(t.id)}>
-              <span>
-                {t.name}
-                <span className={styles.example}>{t.example}</span>
+            <button key={t.id} type="button" className={styles.card} onClick={() => openTemplate(t.id)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={t.image} alt="" className={styles.cardImage} />
+              <span className={styles.cardMeta}>
+                <span>{t.name}</span>
+                <span className={styles.price}>${t.price}</span>
               </span>
-              <span>${t.price}</span>
             </button>
           ))}
+          <button
+            type="button"
+            className={styles.card}
+            onClick={() => {
+              setBundle(true);
+              setPicked([]);
+              setStep("bundle");
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/gift_artists.jpg" alt="" className={styles.cardImage} />
+            <span className={styles.cardMeta}>
+              <span>Bundle up</span>
+              <span className={styles.price}>2 for $10</span>
+            </span>
+          </button>
         </div>
-        <button
-          type="button"
-          className={styles.bigButton}
-          onClick={() => {
-            setBundle(true);
-            setPicked([]);
-            setStep("bundle");
-          }}
-        >
-          Bundle up. 2 for $10
-        </button>
       </section>
     );
   }
@@ -198,28 +208,28 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep("pick")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Pick two. $10</p>
-        <div className={styles.list}>
+        <div className={styles.grid}>
           {TEMPLATES.map((t) => {
             const on = picked.includes(t.id);
             return (
               <button
                 key={t.id}
                 type="button"
-                className={on ? styles.rowPicked : styles.row}
+                className={on ? styles.cardPicked : styles.card}
                 onClick={() => toggleBundlePick(t.id)}
               >
-                <span>
-                  {t.name}
-                  <span className={styles.example}>{t.example}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.image} alt="" className={styles.cardImage} />
+                <span className={styles.cardMeta}>
+                  <span>{t.name}</span>
+                  <span className={styles.price}>{on ? "Picked" : `$${t.price}`}</span>
                 </span>
-                <span>{on ? "Picked" : `$${t.price}`}</span>
               </button>
             );
           })}
         </div>
         <p className={styles.total}>
-          {picked.length}/2 picked{picked.length === 2 ? ". Total $10" : ""}
+          {picked.length}/2{picked.length === 2 ? " · $10" : ""}
         </p>
         {picked.length === 2 && (
           <button type="button" className={styles.bigButton} onClick={() => setStep("fillings")}>
@@ -236,7 +246,9 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep("pick")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Step 2. {first.name}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={first.image} alt="" className={styles.heroImage} />
+        <p className={styles.stepLabel}>{first.name}</p>
         <div className={styles.tierTabs}>
           <button type="button" className={tier === "template" ? styles.tabActive : styles.tab} onClick={() => setTier("template")}>
             <span>Tier C</span>Template ${first.price}
@@ -251,7 +263,6 @@ export default function TiersDemo() {
 
         {tier === "template" && (
           <div>
-            <p className={styles.line}>Just cook the kiln. We make you the gift.</p>
             <label className={styles.field}>
               Name
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Jack and Jill" />
@@ -411,7 +422,7 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep("card")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Step 3. Add fillings</p>
+        <p className={styles.stepLabel}>Fillings</p>
         <p className={styles.line}>From our partner stores. Optional.</p>
         <div className={styles.list}>
           {FILLINGS.map((f) => {
@@ -425,9 +436,13 @@ export default function TiersDemo() {
                   setFillings((prev) => (on ? prev.filter((x) => x !== f.id) : [...prev, f.id]))
                 }
               >
-                <span>
-                  {f.name}
-                  <span className={styles.example}>{f.from}</span>
+                <span className={styles.fillingName}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={f.image} alt="" className={styles.thumb} />
+                  <span>
+                    {f.name}
+                    <span className={styles.example}>{f.from}</span>
+                  </span>
                 </span>
                 <span>{on ? "Added" : `$${f.price}`}</span>
               </button>
@@ -448,7 +463,7 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep("fillings")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Step 4. Card</p>
+        <p className={styles.stepLabel}>Card</p>
         <div className={styles.list}>
           <button type="button" className={cardMode === "mail" ? styles.rowPicked : styles.row} onClick={() => setCardMode("mail")}>
             <span>Mail me a card</span>
@@ -480,7 +495,7 @@ export default function TiersDemo() {
         <button type="button" className={styles.back} onClick={() => setStep(bundle ? "bundle" : "tiers")}>
           Back
         </button>
-        <p className={styles.stepLabel}>Step 5. Checkout</p>
+        <p className={styles.stepLabel}>Checkout</p>
         {chosen.map((t) => (
           <p key={t.id} className={styles.line}>{t.name}</p>
         ))}

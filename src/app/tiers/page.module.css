@@ -327,3 +327,26 @@
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 2rem 1.4rem;
+}
+.card, .cardPicked {
+  padding: 0; border: none; background: none; text-align: left; cursor: pointer;
+  color: var(--kin-light-gray); font-family: var(--kin-display-serif);
+  font-size: 1.25rem; font-weight: 700; line-height: 1.05;
+}
+.card:hover, .cardPicked { color: var(--kin-white); }
+.cardImage {
+  display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  transition: opacity var(--kin-transition);
+}
+.card:hover .cardImage { opacity: 0.85; }
+.cardPicked .cardImage { outline: 3px solid var(--kin-white); outline-offset: -3px; }
+.cardMeta { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.6rem; }
+.price { font-family: var(--kin-micro-mono); font-size: 0.85rem; font-weight: 400; white-space: nowrap; }
+.heroImage { display: block; width: min(34rem, 100%); aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 1.2rem; }
+.fillingName { display: flex; align-items: center; gap: 1rem; }
+.thumb { width: 4.5rem; height: 4.5rem; object-fit: cover; flex: none; }
