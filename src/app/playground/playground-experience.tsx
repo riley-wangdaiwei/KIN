@@ -83,16 +83,12 @@ const chapters: {
             description: "Optional extras: More digital works by the artist; A license to an existing piece, like a poem or photo; Books, flowers, and treats from partner stores.",
           },
           {
-            label: "README guide",
-            description: "How to use the page, what you own, and how it's stored and kept online.",
+            label: "Final delivery",
+            description: "What's in the gift package: your gift website, the artist's process note, and a README guide. Add fillings or a card and they come with it. We will mail you a card for $5.",
           },
           {
             label: "Artist's process note",
             description: "How the artist turned what you shared about the recipient into this gift.",
-          },
-          {
-            label: "Final delivery",
-            description: "What's in the gift package: your gift website, the artist's process note, and a README guide. Add fillings or a card and they come with it. We will mail you a card for $5.",
           },
         ],
         conclusion: "When it's ready, you send them a private link. We will mail you one for $5.",
