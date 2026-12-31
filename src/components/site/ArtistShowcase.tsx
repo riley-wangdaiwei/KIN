@@ -239,6 +239,10 @@ export default function ArtistShowcase({ items }: { items: ArtistEntry[] }) {
                             : small.length > 2
                               ? styles.smallGrid
                               : ""
+                      } ${
+                        item.id === "izabela-ciesinska"
+                          ? styles.smallGridIzabela
+                          : ""
                       }`}
                       aria-hidden="true"
                     >

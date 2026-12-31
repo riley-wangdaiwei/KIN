@@ -163,6 +163,27 @@
   grid-row: 9 / 21;
 }
 
+/* Izabela: animals and space lab on top at unequal widths, the
+   wide world map underneath spanning the full panel width and
+   shown whole (contain, never cropped). */
+.smallGridIzabela > .smallHalf:nth-child(1) {
+  grid-column: 1 / 6;
+  grid-row: 1 / 11;
+}
+
+.smallGridIzabela > .smallHalf:nth-child(2) {
+  grid-column: 6 / 12;
+  grid-row: 1 / 11;
+}
+
+.smallGridIzabela > .smallHalf:nth-child(3) {
+  grid-column: 1 / 12;
+  grid-row: 11 / 21;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #fbeee3;
+}
+
 .smallHalf {
   flex: 1;
   min-height: 0;
