@@ -171,9 +171,14 @@
   margin: 0;
 }
 
+/* Bio as a 豆腐块: one small compact magazine chunk under the
+   center picture, narrow block, text left-aligned inside it. */
 .introBio {
-  margin: 0.3rem 0 0;
-  font-size: 0.74rem;
+  margin: 0.35rem auto 0;
+  max-width: 24rem;
+  text-align: left;
+  font-size: 0.72rem;
+  line-height: 1.45;
 }
 
 .introLink {
